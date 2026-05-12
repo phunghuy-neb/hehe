@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Robot Bi - Robot Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Nunito', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed-variant": "#003ea8",
+                      "section-journal": "#8B5CF6",
+                      "surface-container-high": "#e7e7f3",
+                      "on-primary-fixed": "#00174b",
+                      "border-dark": "#334155",
+                      "outline-variant": "#c3c6d7",
+                      "on-surface-variant": "#434655",
+                      "surface-container": "#ededf9",
+                      "on-surface": "#191b23",
+                      "section-monitor": "#0EA5E9",
+                      "secondary": "#006c49",
+                      "playful-coral": "#FF6B6B",
+                      "success": "#22C55E",
+                      "on-primary-container": "#eeefff",
+                      "inverse-surface": "#2e3039",
+                      "secondary-fixed": "#6ffbbe",
+                      "surface-dim": "#d9d9e5",
+                      "surface-container-highest": "#e1e2ed",
+                      "text-muted-light": "#64748B",
+                      "section-more": "#F59E0B",
+                      "surface-container-low": "#f3f3fe",
+                      "card-light": "#FFFFFF",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#6cf8bb",
+                      "primary-fixed": "#dbe1ff",
+                      "on-tertiary-container": "#ffede6",
+                      "surface-bright": "#faf8ff",
+                      "tertiary-container": "#bc4800",
+                      "danger": "#EF4444",
+                      "text-muted-dark": "#94A3B8",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "surface": "#faf8ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-container": "#00714d",
+                      "on-secondary": "#ffffff",
+                      "inverse-primary": "#b4c5ff",
+                      "on-error-container": "#93000a",
+                      "text-primary-light": "#0F172A",
+                      "on-tertiary-fixed": "#360f00",
+                      "error": "#ba1a1a",
+                      "border-light": "#E5EEFB",
+                      "primary": "#004ac6",
+                      "bg-light": "#F3F7FF",
+                      "section-learn": "#10B981",
+                      "tertiary-fixed-dim": "#ffb596",
+                      "primary-container": "#2563eb",
+                      "playful-mint": "#6BCB77",
+                      "surface-tint": "#0053db",
+                      "on-tertiary": "#ffffff",
+                      "surface-variant": "#e1e2ed",
+                      "secondary-fixed-dim": "#4edea3",
+                      "on-secondary-fixed": "#002113",
+                      "background": "#faf8ff",
+                      "text-primary-dark": "#F1F5F9",
+                      "tertiary-fixed": "#ffdbcd",
+                      "playful-sunshine": "#FFD93D",
+                      "on-secondary-fixed-variant": "#005236",
+                      "tertiary": "#943700",
+                      "primary-soft": "#DBEAFE",
+                      "on-primary": "#ffffff",
+                      "primary-dark": "#1D4ED8",
+                      "warning": "#F59E0B",
+                      "inverse-on-surface": "#f0f0fb",
+                      "card-dark": "#1E293B",
+                      "bg-dark": "#0F172A",
+                      "section-home": "#2563EB",
+                      "playful-lavender": "#C77DFF",
+                      "on-tertiary-fixed-variant": "#7d2d00",
+                      "outline": "#737686",
+                      "on-error": "#ffffff",
+                      "on-background": "#191b23"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "2xl": "22px",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "24px",
+                      "sm": "8px",
+                      "sidebar-collapsed": "64px",
+                      "md": "12px",
+                      "bottom-nav-h": "68px",
+                      "header-h": "64px",
+                      "xs": "4px",
+                      "sidebar-w": "240px",
+                      "lg": "16px",
+                      "2xl": "32px"
+              },
+              "fontFamily": {
+                      "display-hero": ["Nunito"],
+                      "headline-h1": ["Nunito"],
+                      "body-base": ["Nunito"],
+                      "headline-h2": ["Nunito"],
+                      "body-small": ["Nunito"],
+                      "label-caps": ["Nunito"],
+                      "caption": ["Nunito"],
+                      "headline-h3": ["Nunito"]
+              },
+              "fontSize": {
+                      "display-hero": ["36px", {"lineHeight": "1.2", "fontWeight": "900"}],
+                      "headline-h1": ["28px", {"lineHeight": "1.3", "fontWeight": "800"}],
+                      "body-base": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-h2": ["20px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                      "body-small": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.8px", "fontWeight": "700"}],
+                      "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                      "headline-h3": ["16px", {"lineHeight": "1.5", "fontWeight": "600"}]
+              }
+      },
+          },
+        }
+    </script>
+</head>
+<body class="bg-bg-light dark:bg-bg-dark text-on-surface dark:text-text-primary-dark transition-colors duration-300">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-header-h px-lg w-full fixed top-0 z-40 lg:pl-[240px] bg-surface dark:bg-bg-dark shadow-sm dark:shadow-none">
+<div class="flex items-center gap-md">
+<span class="lg:hidden font-display-hero text-headline-h2 font-black text-primary dark:text-primary-fixed-dim">Robot Bi</span>
+<h1 class="font-headline-h2 text-headline-h2 text-primary dark:text-primary-fixed-dim">Settings</h1>
+</div>
+<div class="flex items-center gap-lg">
+<button class="p-sm rounded-full hover:bg-primary-soft dark:hover:bg-inverse-surface transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-text-muted-dark">notifications</span>
+</button>
+<button class="p-sm rounded-full hover:bg-primary-soft dark:hover:bg-inverse-surface transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-text-muted-dark">dark_mode</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-soft">
+<img alt="Parent Profile Avatar" class="w-full h-full object-cover" data-alt="Close-up portrait of a friendly, smiling mother in her late 30s with soft natural lighting in a bright modern home. The background is softly blurred with hints of a warm, domestic interior. The aesthetic is professional, clean, and high-fidelity, consistent with a high-tech family companion application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7dB7O0w7oE7k-Tp4nJnVGynv3xCS2YROjgyWDNeAwqDm3mo8ysAvNAP7FMRdDmst-37Ilshu9FY1q5i4qwDOiyzZ4I-ahH1oBKiHaPyZljP1GYToMuc8g-J8wHvz8f3k5_OOqiDscf7q31a08CTw0ekHLIkvsRZrrRKeUomRmoHP8ahHCWOdOKi6hRj8uDQCj9-Mw8G4xyziqwxVL-KNrbrsiAjf-63141ZfrJIMWpF_odEXezkBI-UVFLaQz1LjR3u7IEH9OifPs"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-sidebar-w flex flex-col p-md z-50 bg-surface-container-low dark:bg-card-dark hidden lg:flex">
+<div class="mb-xl px-md">
+<div class="font-display-hero text-headline-h2 font-black text-primary dark:text-primary-fixed-dim">Robot Bi</div>
+<div class="flex items-center gap-sm mt-xs">
+<div class="w-2 h-2 rounded-full bg-success animate-pulse"></div>
+<span class="font-body-small text-body-small text-on-surface-variant dark:text-text-muted-dark">Online &amp; Exploring</span>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-lg text-on-surface-variant dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface hover:scale-[1.02] active:scale-95 transition-all font-body-base text-body-base" href="#">
+<span class="material-symbols-outlined">home</span>
+<span>Home</span>
+</a>
+<a class="flex items-center gap-md px-md py-lg text-on-surface-variant dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface hover:scale-[1.02] active:scale-95 transition-all font-body-base text-body-base" href="#">
+<span class="material-symbols-outlined">videocam</span>
+<span>Giám sát</span>
+</a>
+<a class="flex items-center gap-md px-md py-lg text-on-surface-variant dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface hover:scale-[1.02] active:scale-95 transition-all font-body-base text-body-base" href="#">
+<span class="material-symbols-outlined">school</span>
+<span>Learn</span>
+</a>
+<a class="flex items-center gap-md px-md py-lg text-on-surface-variant dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface hover:scale-[1.02] active:scale-95 transition-all font-body-base text-body-base" href="#">
+<span class="material-symbols-outlined">book</span>
+<span>Journal</span>
+</a>
+<a class="flex items-center gap-md px-md py-lg bg-primary-container text-on-primary-container font-bold rounded-xl hover:scale-[1.02] active:scale-95 transition-all font-body-base text-body-base" href="#">
+<span class="material-symbols-outlined">more_horiz</span>
+<span>More</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-xs border-t border-outline-variant/30 pt-md">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-text-muted-dark hover:text-primary transition-all font-body-base text-body-base" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-text-muted-dark hover:text-primary transition-all font-body-base text-body-base" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="lg:ml-[240px] mt-header-h pb-bottom-nav-h lg:pb-xl px-lg lg:px-2xl h-[calc(100vh-64px)] overflow-hidden flex flex-col">
+<!-- Tab System Header -->
+<div class="flex items-center gap-xl border-b border-outline-variant/20 overflow-x-auto hide-scrollbar shrink-0 py-lg">
+<button class="whitespace-nowrap px-sm py-xs border-b-2 border-section-more text-section-more font-bold flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+                Device
+            </button>
+<button class="whitespace-nowrap px-sm py-xs border-b-2 border-transparent text-on-surface-variant dark:text-text-muted-dark hover:text-section-more transition-all flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">lock_person</span>
+                Account &amp; Security
+            </button>
+<button class="whitespace-nowrap px-sm py-xs border-b-2 border-transparent text-on-surface-variant dark:text-text-muted-dark hover:text-section-more transition-all flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">group</span>
+                Users
+            </button>
+<button class="whitespace-nowrap px-sm py-xs border-b-2 border-transparent text-on-surface-variant dark:text-text-muted-dark hover:text-section-more transition-all flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+                Permissions
+            </button>
+<button class="whitespace-nowrap px-sm py-xs border-b-2 border-transparent text-on-surface-variant dark:text-text-muted-dark hover:text-section-more transition-all flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">notifications</span>
+                Notifications &amp; Sound
+            </button>
+<button class="whitespace-nowrap px-sm py-xs border-b-2 border-transparent text-on-surface-variant dark:text-text-muted-dark hover:text-section-more transition-all flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">toggle_on</span>
+                Feature Toggles
+            </button>
+</div>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto hide-scrollbar pt-xl space-y-xl">
+<!-- Tab content: Thiết bị Robot Bi -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<!-- Robot Info Card (Asymmetric Layout) -->
+<div class="lg:col-span-4 bg-card-light dark:bg-card-dark rounded-2xl p-xl shadow-[0_16px_40px_rgba(15,23,42,0.06)] border border-outline-variant/10 flex flex-col items-center text-center">
+<div class="relative w-48 h-48 mb-lg bg-primary-soft/30 dark:bg-primary-soft/10 rounded-full flex items-center justify-center">
+<img alt="Bi Robot Mascot" class="w-40 h-40 object-contain drop-shadow-xl animate-[pulse_3s_infinite]" data-alt="A futuristic, friendly white robot toy with large digital expressive eyes and a round, soft-edged body. The robot sits in a bright, minimalist modern living room. The lighting is warm and cinematic, highlighting the tactile matte texture of the robot. The overall mood is intelligent, cute, and safe for a family environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHaSATZQpH-3nnlqkuIa3GLNmLC75ntqW6e-GKTuj-VuqYo-b1TpLFjfwOrD_HoTxIAA-eiYnAnJDWdwAmK1s4Jnf0mqLXYmAsib9DMsk3fs_i0KhyHJ7zxn6mNgqq9tX2wtC1v5w8-UH0Y0s30_oeQPldpilgsoLQ5d0r73HknP2h-qgVjxZZBOh1xsGNJk72O3QBXu9nQEC1lU0LcUIt_8SjMjL7fDi5aMP3YNRQ00_OwvvVrlIuyZ1dtz4X3XfJSsaj9cAlhHeq"/>
+<div class="absolute bottom-4 right-4 bg-success text-white text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Online</div>
+</div>
+<h2 class="font-headline-h1 text-headline-h1 text-on-surface dark:text-text-primary-dark">Robot Bi v2.1</h2>
+<p class="font-body-small text-body-small text-on-surface-variant dark:text-text-muted-dark mt-xs">Device ID: RB-2024-XP99</p>
+<div class="mt-lg w-full p-md bg-surface-container-low dark:bg-inverse-surface/20 rounded-xl border border-outline-variant/20 flex justify-between items-center">
+<div class="text-left">
+<span class="font-label-caps text-label-caps block opacity-70">Software</span>
+<span class="font-headline-h3 text-headline-h3">OS 4.5.2-stable</span>
+</div>
+<span class="bg-success/10 text-success text-[12px] font-bold px-3 py-1 rounded-full border border-success/20 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Up to date
+                        </span>
+</div>
+</div>
+<!-- Status Bento Grid -->
+<div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-lg">
+<!-- Battery -->
+<div class="bg-card-light dark:bg-card-dark rounded-2xl p-lg shadow-sm border border-outline-variant/10 flex flex-col justify-between hover:scale-[1.01] transition-transform">
+<div class="w-10 h-10 rounded-xl bg-playful-mint/10 text-playful-mint flex items-center justify-center mb-md">
+<span class="material-symbols-outlined">battery_5_bar</span>
+</div>
+<div>
+<span class="font-display-hero text-headline-h1 text-playful-mint">84%</span>
+<span class="block font-label-caps text-label-caps text-on-surface-variant dark:text-text-muted-dark uppercase mt-xs">Battery Life</span>
+</div>
+</div>
+<!-- Storage -->
+<div class="bg-card-light dark:bg-card-dark rounded-2xl p-lg shadow-sm border border-outline-variant/10 flex flex-col justify-between hover:scale-[1.01] transition-transform">
+<div class="w-10 h-10 rounded-xl bg-section-monitor/10 text-section-monitor flex items-center justify-center mb-md">
+<span class="material-symbols-outlined">sd_card</span>
+</div>
+<div>
+<span class="font-display-hero text-headline-h1 text-section-monitor">128</span>
+<span class="block font-label-caps text-label-caps text-on-surface-variant dark:text-text-muted-dark uppercase mt-xs">GB Storage</span>
+</div>
+</div>
+<!-- Temperature -->
+<div class="bg-card-light dark:bg-card-dark rounded-2xl p-lg shadow-sm border border-outline-variant/10 flex flex-col justify-between hover:scale-[1.01] transition-transform">
+<div class="w-10 h-10 rounded-xl bg-playful-coral/10 text-playful-coral flex items-center justify-center mb-md">
+<span class="material-symbols-outlined">thermostat</span>
+</div>
+<div>
+<span class="font-display-hero text-headline-h1 text-playful-coral">32°</span>
+<span class="block font-label-caps text-label-caps text-on-surface-variant dark:text-text-muted-dark uppercase mt-xs">Temperature</span>
+</div>
+</div>
+<!-- Signal -->
+<div class="bg-card-light dark:bg-card-dark rounded-2xl p-lg shadow-sm border border-outline-variant/10 flex flex-col justify-between hover:scale-[1.01] transition-transform">
+<div class="w-10 h-10 rounded-xl bg-section-home/10 text-section-home flex items-center justify-center mb-md">
+<span class="material-symbols-outlined">speed</span>
+</div>
+<div>
+<span class="font-display-hero text-headline-h1 text-section-home">24ms</span>
+<span class="block font-label-caps text-label-caps text-on-surface-variant dark:text-text-muted-dark uppercase mt-xs">Độ trễ</span>
+</div>
+</div>
+<!-- Management Actions -->
+<div class="col-span-2 sm:col-span-4 bg-card-light dark:bg-card-dark rounded-2xl p-xl shadow-sm border border-outline-variant/10">
+<h3 class="font-headline-h2 text-headline-h3 mb-lg">Device Management</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+<button class="flex items-center justify-center gap-sm p-lg bg-surface-container-low dark:bg-inverse-surface/30 rounded-xl font-headline-h3 hover:bg-section-monitor hover:text-white transition-all active:scale-95">
+<span class="material-symbols-outlined">restart_alt</span>
+                                Restart
+                            </button>
+<button class="flex items-center justify-center gap-sm p-lg bg-surface-container-low dark:bg-inverse-surface/30 rounded-xl font-headline-h3 hover:bg-section-learn hover:text-white transition-all active:scale-95">
+<span class="material-symbols-outlined">backup</span>
+                                Backup
+                            </button>
+<button class="flex items-center justify-center gap-sm p-lg bg-surface-container-low dark:bg-inverse-surface/30 rounded-xl font-headline-h3 hover:bg-warning hover:text-white transition-all active:scale-95">
+<span class="material-symbols-outlined">factory</span>
+                                Factory Reset
+                            </button>
+<button class="flex items-center justify-center gap-sm p-lg bg-danger/10 text-danger border border-danger/20 rounded-xl font-headline-h3 hover:bg-danger hover:text-white transition-all active:scale-95">
+<span class="material-symbols-outlined">delete_forever</span>
+                                Delete Device
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Tab content: Thông báo & Âm thanh -->
+<div class="bg-card-light dark:bg-card-dark rounded-2xl p-xl shadow-[0_16px_40px_rgba(15,23,42,0.06)] border border-outline-variant/10">
+<div class="flex items-center gap-md mb-xl">
+<div class="w-12 h-12 rounded-2xl bg-section-more/20 text-section-more flex items-center justify-center">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<div>
+<h2 class="font-headline-h2 text-headline-h2">Notifications &amp; Sound</h2>
+<p class="font-body-small text-body-small text-on-surface-variant dark:text-text-muted-dark">Configure how Robot Bi communicates with you</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-2xl">
+<!-- Toggles Section -->
+<div class="space-y-lg">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant dark:text-text-muted-dark mb-md uppercase tracking-widest">Event Toggles</h3>
+<div class="flex items-center justify-between p-lg bg-surface-bright dark:bg-inverse-surface/10 rounded-2xl">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-playful-coral">child_care</span>
+<div>
+<span class="font-headline-h3 text-headline-h3 block">Cry detection</span>
+<span class="font-caption text-caption text-on-surface-variant">Alert me immediately if crying is heard</span>
+</div>
+</div>
+<div class="w-12 h-6 bg-section-more rounded-full relative cursor-pointer">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-lg bg-surface-bright dark:bg-inverse-surface/10 rounded-2xl">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-section-monitor">person_search</span>
+<div>
+<span class="font-headline-h3 text-headline-h3 block">Stranger</span>
+<span class="font-caption text-caption text-on-surface-variant">Notify when an unknown face is spotted</span>
+</div>
+</div>
+<div class="w-12 h-6 bg-outline-variant rounded-full relative cursor-pointer">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-lg bg-surface-bright dark:bg-inverse-surface/10 rounded-2xl">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-danger">battery_alert</span>
+<div>
+<span class="font-headline-h3 text-headline-h3 block">Low Battery</span>
+<span class="font-caption text-caption text-on-surface-variant">Warning at 15% remaining charge</span>
+</div>
+</div>
+<div class="w-12 h-6 bg-section-more rounded-full relative cursor-pointer">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Volume Sliders Section -->
+<div class="space-y-2xl">
+<div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant dark:text-text-muted-dark mb-lg uppercase tracking-widest">Audio Levels</h3>
+<div class="space-y-xl">
+<div class="space-y-md">
+<div class="flex justify-between items-center">
+<span class="font-headline-h3 text-headline-h3 flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">volume_up</span> Robot Speaker Volume
+                                        </span>
+<span class="font-bold text-section-more">70%</span>
+</div>
+<div class="h-3 w-full bg-surface-container-high dark:bg-inverse-surface/30 rounded-full relative">
+<div class="h-full w-[70%] bg-section-more rounded-full"></div>
+<div class="absolute top-1/2 left-[70%] -translate-y-1/2 -translate-x-1/2 w-6 h-6 bg-white border-4 border-section-more rounded-full shadow-lg cursor-pointer"></div>
+</div>
+</div>
+<div class="space-y-md">
+<div class="flex justify-between items-center">
+<span class="font-headline-h3 text-headline-h3 flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">smartphone</span> App Notification Volume
+                                        </span>
+<span class="font-bold text-section-more">100%</span>
+</div>
+<div class="h-3 w-full bg-surface-container-high dark:bg-inverse-surface/30 rounded-full relative">
+<div class="h-full w-full bg-section-more rounded-full"></div>
+<div class="absolute top-1/2 left-[100%] -translate-y-1/2 -translate-x-1/2 w-6 h-6 bg-white border-4 border-section-more rounded-full shadow-lg cursor-pointer"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Tab content: Tài khoản & Bảo mật -->
+<div class="bg-card-light dark:bg-card-dark rounded-2xl p-xl shadow-[0_16px_40px_rgba(15,23,42,0.06)] border border-outline-variant/10">
+<div class="flex items-center gap-md mb-xl">
+<div class="w-12 h-12 rounded-2xl bg-section-home/20 text-section-home flex items-center justify-center">
+<span class="material-symbols-outlined">security</span>
+</div>
+<div>
+<h2 class="font-headline-h2 text-headline-h2">Account &amp; Security</h2>
+<p class="font-body-small text-body-small text-on-surface-variant dark:text-text-muted-dark">Manage your profile and access logs</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-2xl">
+<div class="space-y-lg">
+<div class="p-lg bg-surface-bright dark:bg-inverse-surface/10 rounded-2xl border border-outline-variant/10">
+<div class="flex items-center gap-lg">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-primary-soft">
+<img alt="Profile Avatar" class="w-full h-full object-cover" data-alt="Close-up portrait of a friendly, smiling mother in her late 30s with soft natural lighting in a bright modern home. The background is softly blurred with hints of a warm, domestic interior. The aesthetic is professional, clean, and high-fidelity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7ZRxVRFw-C01Vmjw7S1rYhdGX0WXDAhz2Sps-7t1earvkGq6AO32NpV7Kvyz1UectL8gfIBIKMI9Czf4iUy6EU4gnoCBmnGh48Rves2oHJl3hgTI4O1B3KnRWOD0uteLNIhh1te1ntZtGf_n7jI4yea1i6RXfmcysACWqKB3QffDlFYflhs4XTZtnriwAOy2AGJufzp0qKThH_N382uLC3NnR8ucjjnP5FYNnQv7-Pt8ZPfJIWDty_LLyJOzgqix--6LEOXNHMxoF"/>
+</div>
+<div class="flex-1">
+<span class="font-headline-h1 text-headline-h2 block">Sarah Jenkins</span>
+<span class="font-body-small text-body-small text-on-surface-variant">sarah.jenkins@example.com</span>
+</div>
+<button class="px-lg py-md bg-primary text-white rounded-xl font-headline-h3 hover:bg-primary-dark transition-all active:scale-95">
+                                    Change Password
+                                </button>
+</div>
+</div>
+</div>
+<div class="space-y-lg">
+<div class="flex items-center justify-between">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant dark:text-text-muted-dark uppercase tracking-widest">Active Sessions</h3>
+<button class="text-danger font-bold text-caption hover:underline">Log out all</button>
+</div>
+<div class="space-y-md">
+<div class="flex items-center gap-md p-md hover:bg-surface-container-high dark:hover:bg-inverse-surface/30 rounded-xl transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">smartphone</span>
+<div class="flex-1">
+<span class="font-headline-h3 text-headline-h3 block">iPhone 15 Pro Max</span>
+<span class="font-caption text-caption text-on-surface-variant">Current Session • London, UK</span>
+</div>
+<span class="bg-success/20 text-success text-[10px] px-2 py-0.5 rounded-full font-bold">ACTIVE</span>
+</div>
+<div class="flex items-center gap-md p-md hover:bg-surface-container-high dark:hover:bg-inverse-surface/30 rounded-xl transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">laptop</span>
+<div class="flex-1">
+<span class="font-headline-h3 text-headline-h3 block">MacBook Pro M2</span>
+<span class="font-caption text-caption text-on-surface-variant">3 days ago • London, UK</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-danger">logout</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full h-bottom-nav-h flex justify-around items-center px-xs pb-safe z-50 lg:hidden bg-surface dark:bg-card-dark shadow-lg rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-text-muted-dark">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-label-caps">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-text-muted-dark">
+<span class="material-symbols-outlined">videocam</span>
+<span class="font-label-caps text-label-caps">Monitor</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-text-muted-dark">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-caps text-label-caps">Learn</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-text-muted-dark">
+<span class="material-symbols-outlined">book</span>
+<span class="font-label-caps text-label-caps">Journal</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full p-2 scale-110">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-caps text-label-caps">More</span>
+</button>
+</nav>
+</body></html>

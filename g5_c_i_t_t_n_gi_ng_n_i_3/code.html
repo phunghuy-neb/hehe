@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+        body { font-family: 'Nunito', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: auto auto auto;
+            gap: 24px;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "card-light": "#FFFFFF",
+                        "warning": "#F59E0B",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-bright": "#faf8ff",
+                        "on-primary-fixed": "#00174b",
+                        "secondary": "#006c49",
+                        "inverse-surface": "#2e3039",
+                        "text-muted-light": "#64748B",
+                        "playful-sunshine": "#FFD93D",
+                        "surface-container": "#ededf9",
+                        "playful-coral": "#FF6B6B",
+                        "tertiary-container": "#bc4800",
+                        "on-surface": "#191b23",
+                        "success": "#22C55E",
+                        "tertiary": "#943700",
+                        "surface-tint": "#0053db",
+                        "on-primary-container": "#eeefff",
+                        "playful-lavender": "#C77DFF",
+                        "section-monitor": "#0EA5E9",
+                        "primary": "#004ac6",
+                        "on-surface-variant": "#434655",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "tertiary-fixed": "#ffdbcd",
+                        "surface-dim": "#d9d9e5",
+                        "surface-container-highest": "#e1e2ed",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-dark": "#1D4ED8",
+                        "border-dark": "#334155",
+                        "on-tertiary-fixed": "#360f00",
+                        "on-tertiary-container": "#ffede6",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "section-learn": "#10B981",
+                        "section-more": "#F59E0B",
+                        "surface-container-low": "#f3f3fe",
+                        "outline": "#737686",
+                        "surface": "#faf8ff",
+                        "danger": "#EF4444",
+                        "primary-container": "#2563eb",
+                        "playful-mint": "#6BCB77",
+                        "on-secondary-fixed-variant": "#005236",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-secondary-fixed": "#002113",
+                        "surface-container-high": "#e7e7f3",
+                        "primary-soft": "#DBEAFE",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "text-muted-dark": "#94A3B8",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e1e2ed",
+                        "on-error": "#ffffff",
+                        "text-primary-light": "#0F172A",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#b4c5ff",
+                        "section-journal": "#8B5CF6",
+                        "secondary-container": "#6cf8bb",
+                        "section-home": "#2563EB",
+                        "secondary-fixed": "#6ffbbe",
+                        "text-primary-dark": "#F1F5F9",
+                        "inverse-on-surface": "#f0f0fb",
+                        "outline-variant": "#c3c6d7",
+                        "on-primary": "#ffffff",
+                        "background": "#faf8ff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "bg-dark": "#0F172A",
+                        "bg-light": "#F3F7FF",
+                        "on-background": "#191b23",
+                        "on-error-container": "#93000a",
+                        "border-light": "#E5EEFB",
+                        "card-dark": "#1E293B",
+                        "on-secondary-container": "#00714d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "22px": "22px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "12px",
+                        "2xl": "32px",
+                        "header-h": "64px",
+                        "xs": "4px",
+                        "sidebar-collapsed": "64px",
+                        "xl": "24px",
+                        "sidebar-w": "240px",
+                        "sm": "8px",
+                        "lg": "16px",
+                        "bottom-nav-h": "68px"
+                    },
+                    "fontFamily": {
+                        "headline-h3": ["Nunito"],
+                        "body-base": ["Nunito"],
+                        "label-caps": ["Nunito"],
+                        "body-small": ["Nunito"],
+                        "headline-h2": ["Nunito"],
+                        "headline-h1": ["Nunito"],
+                        "caption": ["Nunito"],
+                        "display-hero": ["Nunito"]
+                    },
+                    "fontSize": {
+                        "headline-h3": ["16px", {"lineHeight": "1.5", "fontWeight": "600"}],
+                        "body-base": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.8px", "fontWeight": "700"}],
+                        "body-small": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-h2": ["20px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                        "headline-h1": ["28px", {"lineHeight": "1.3", "fontWeight": "800"}],
+                        "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                        "display-hero": ["36px", {"lineHeight": "1.2", "fontWeight": "900"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bg-light dark:bg-bg-dark text-on-surface overflow-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-header-h px-lg w-full max-w-full bg-surface dark:bg-bg-dark fixed top-0 z-40">
+<div class="flex items-center gap-sm">
+<h1 class="text-headline-h1 font-headline-h1 text-primary dark:text-primary-fixed">Robot Bi</h1>
+</div>
+<div class="flex items-center gap-lg">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-text-muted-dark cursor-pointer hover:bg-surface-container-low dark:hover:bg-card-dark p-2 rounded-full transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant dark:text-text-muted-dark cursor-pointer hover:bg-surface-container-low dark:hover:bg-card-dark p-2 rounded-full transition-colors" data-icon="smart_toy">smart_toy</span>
+<img alt="Parent Profile Avatar" class="w-10 h-10 rounded-full border-2 border-primary-soft" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXywYllIMwL29Mmq6CjubH61G8iThmOP41KraMWMCWWBH5YwynIfSCfS78fBhiXuWeCnnPIfgfZHDZi2VeIloxWFfmns7nbm4cvjkd5jEGGCUtd1h4gdgug-BS8RYJegHnWJ2lSmxS_Ht16T-QHBfpCHmBmums6hhEZaIPy3MNTZF9geMZuxnRjVZaBt82ix61XwZxl3E3es_0foXWuTYZQ6ydLMOqZQdLe_z3lLP8xEOP50mP5A3SnIV5EufAFiZjRhLwsoJkcdEr"/>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col h-full p-md fixed left-0 top-0 w-sidebar-w bg-surface-container dark:bg-card-dark border-r border-outline-variant dark:border-border-dark z-30 pt-header-h">
+<div class="flex flex-col gap-xs mt-lg flex-1">
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-text-muted-dark hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-headline-h3 text-headline-h3">Trang chủ</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-text-muted-dark hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+<span class="font-headline-h3 text-headline-h3">Monitor</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-text-muted-dark hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-headline-h3 text-headline-h3">Learn</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-text-muted-dark hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+<span class="font-headline-h3 text-headline-h3">Journal</span>
+</a>
+<a class="bg-primary-container dark:bg-primary-dark text-on-primary-container dark:text-primary-soft flex items-center gap-md p-md rounded-xl font-bold transition-all scale-102" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-headline-h3 text-headline-h3">Thêm</span>
+</a>
+</div>
+<div class="flex flex-col gap-xs pb-md">
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-text-muted-dark hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-headline-h3 text-headline-h3">Settings</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-text-muted-dark hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-headline-h3 text-headline-h3">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-sidebar-w mt-header-h h-[calc(100vh-64px)] overflow-hidden bg-bg-light dark:bg-bg-dark">
+<div class="h-full w-full p-lg lg:p-2xl overflow-y-auto custom-scrollbar">
+<div class="max-w-6xl mx-auto space-y-lg">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-section-more bg-section-more/10 p-3 rounded-22px" data-icon="smart_toy">smart_toy</span>
+<div>
+<h2 class="font-headline-h1 text-headline-h1 text-on-surface">Nhận diện Robot &amp; Giọng nói</h2>
+<p class="font-body-base text-body-base text-text-muted-light dark:text-text-muted-dark">Customize how Bi interacts and sounds.</p>
+</div>
+</div>
+<div class="bento-container lg:grid lg:grid-cols-12 lg:grid-rows-2">
+<!-- Section 1: Robot Name & Identity (Col 1-5, Row 1) -->
+<div class="col-span-12 lg:col-span-5 bg-card-light dark:bg-card-dark p-xl rounded-22px shadow-md flex flex-col gap-xl">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-section-more" data-icon="badge">badge</span>
+<h3 class="font-headline-h2 text-headline-h2">Nhận diện Robot</h3>
+</div>
+<div class="space-y-md">
+<label class="font-label-caps text-label-caps text-text-muted-light dark:text-text-muted-dark">DISPLAY NAME</label>
+<input class="w-full h-12 bg-surface-container-low dark:bg-bg-dark border-2 border-outline-variant dark:border-border-dark rounded-xl px-md focus:border-section-more outline-none transition-colors font-headline-h3" type="text" value="Bi"/>
+</div>
+<div class="space-y-md">
+<label class="font-label-caps text-label-caps text-text-muted-light dark:text-text-muted-dark uppercase">GENDER IDENTITY</label>
+<div class="grid grid-cols-3 gap-sm">
+<label class="cursor-pointer">
+<input checked="" class="peer hidden" name="gender" type="radio" value="boy"/>
+<div class="flex flex-col items-center justify-center p-md border-2 border-outline-variant dark:border-border-dark rounded-22px peer-checked:border-section-more peer-checked:bg-section-more/5 transition-all hover:bg-surface-container-high dark:hover:bg-surface-container-highest">
+<span class="material-symbols-outlined text-on-surface-variant mb-2" data-icon="male">male</span>
+<span class="font-headline-h3 text-headline-h3">Boy</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer hidden" name="gender" type="radio" value="girl"/>
+<div class="flex flex-col items-center justify-center p-md border-2 border-outline-variant dark:border-border-dark rounded-22px peer-checked:border-section-more peer-checked:bg-section-more/5 transition-all hover:bg-surface-container-high dark:hover:bg-surface-container-highest">
+<span class="material-symbols-outlined text-on-surface-variant mb-2" data-icon="female">female</span>
+<span class="font-headline-h3 text-headline-h3">Girl</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer hidden" name="gender" type="radio" value="neutral"/>
+<div class="flex flex-col items-center justify-center p-md border-2 border-outline-variant dark:border-border-dark rounded-22px peer-checked:border-section-more peer-checked:bg-section-more/5 transition-all hover:bg-surface-container-high dark:hover:bg-surface-container-highest">
+<span class="material-symbols-outlined text-on-surface-variant mb-2" data-icon="transgender">transgender</span>
+<span class="font-headline-h3 text-headline-h3">Neutral</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Section 2: Voice Selection (Col 6-12, Row 1) -->
+<div class="col-span-12 lg:col-span-7 bg-card-light dark:bg-card-dark p-xl rounded-22px shadow-md flex flex-col gap-xl">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-section-more" data-icon="record_voice_over">record_voice_over</span>
+<h3 class="font-headline-h2 text-headline-h2">Nhận diện Robot</h3>
+</div>
+<div class="flex flex-col lg:flex-row gap-lg items-end">
+<div class="flex-1 space-y-md w-full">
+<label class="font-label-caps text-label-caps text-text-muted-light dark:text-text-muted-dark uppercase">REGIONAL ACCENT</label>
+<select class="w-full h-12 bg-surface-container-low dark:bg-bg-dark border-2 border-outline-variant dark:border-border-dark rounded-xl px-md focus:border-section-more outline-none transition-colors font-headline-h3 appearance-none">
+<option>Northern - Hoài My</option>
+<option>Southern - Nam Minh</option>
+<option>Playful Child voice</option>
+</select>
+</div>
+<button class="flex items-center justify-center gap-sm h-12 px-lg bg-surface-container-high dark:bg-surface-container-highest text-section-more font-bold rounded-xl hover:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="volume_up">volume_up</span>
+<span class="font-headline-h3">Preview</span>
+</button>
+</div>
+<div class="flex-1 flex items-center justify-center bg-bg-light dark:bg-bg-dark rounded-22px border border-dashed border-outline-variant relative overflow-hidden group">
+<div class="flex gap-1 items-end">
+<div class="w-2 bg-section-more rounded-full h-8 animate-pulse"></div>
+<div class="w-2 bg-section-more rounded-full h-12 animate-pulse" style="animation-delay: 0.2s"></div>
+<div class="w-2 bg-section-more rounded-full h-6 animate-pulse" style="animation-delay: 0.4s"></div>
+<div class="w-2 bg-section-more rounded-full h-16 animate-pulse" style="animation-delay: 0.1s"></div>
+<div class="w-2 bg-section-more rounded-full h-10 animate-pulse" style="animation-delay: 0.3s"></div>
+</div>
+<div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-section-more" data-icon="play_circle">play_circle</span>
+</div>
+<img class="hidden" data-alt="A futuristic digital audio waveform visualization using vibrant amber and orange light streaks against a clean minimalist white background. The lines are sleek and curved, representing smooth voice modulation in a high-tech parental control application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM7gkHn7c7jF3b6mYFtl0Ahu3fa493oG4CJ4LZmPQIqR69y_LmHReOvfyOFCJn4NWqFeAysYLq2YnM41fbw5gMC4ePiJ_vkRyk2kprCfB2xlYZmyO_SAHe-PZtFP4iUc1AnLMmrrfhI0Gy-w0BvyKvaUxEluRUEMyOaRUtqVMTV1JHV0IRGX4CqtTqyfoLh2zBUAFH6Ev51nyUdxZrFcqcFRtb2aFp4ygOVM8uPfc_TQQtS2KFcQ0W493mEUv0gHj--urmqoCXpd7q"/>
+</div>
+</div>
+<!-- Section 3: Personality Sliders (Col 1-6, Row 2) -->
+<div class="col-span-12 lg:col-span-6 bg-card-light dark:bg-card-dark p-xl rounded-22px shadow-md flex flex-col gap-xl">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-section-more" data-icon="psychology">psychology</span>
+<h3 class="font-headline-h2 text-headline-h2">Nhận diện Robot</h3>
+</div>
+<div class="space-y-xl flex-1 justify-center flex flex-col">
+<div class="space-y-md">
+<div class="flex justify-between font-label-caps text-label-caps">
+<span class="text-section-learn">PLAYFUL</span>
+<span class="text-on-surface-variant">OBEDIENT</span>
+</div>
+<input class="w-full h-2 bg-surface-container rounded-full appearance-none cursor-pointer accent-section-more" type="range"/>
+</div>
+<div class="space-y-md">
+<div class="flex justify-between font-label-caps text-label-caps">
+<span class="text-section-learn">EXTROVERT</span>
+<span class="text-on-surface-variant">INTROVERT</span>
+</div>
+<input class="w-full h-2 bg-surface-container rounded-full appearance-none cursor-pointer accent-section-more" type="range"/>
+</div>
+<div class="space-y-md">
+<div class="flex justify-between font-label-caps text-label-caps">
+<span class="text-section-learn">ACTIVE</span>
+<span class="text-on-surface-variant">CALM</span>
+</div>
+<input class="w-full h-2 bg-surface-container rounded-full appearance-none cursor-pointer accent-section-more" type="range"/>
+</div>
+</div>
+</div>
+<!-- Section 4: Puppet Mode Preview & Section 5: Puppet Master (Col 7-12, Row 2) -->
+<div class="col-span-12 lg:col-span-6 space-y-lg">
+<!-- Puppet Mode Preview -->
+<div class="bg-section-more/10 dark:bg-section-more/20 p-lg rounded-22px border-2 border-section-more border-dashed flex items-center gap-md">
+<div class="w-12 h-12 bg-white dark:bg-card-dark rounded-full flex items-center justify-center flex-shrink-0 animate-bounce">
+<span class="material-symbols-outlined text-section-more" data-icon="smart_toy" data-weight="fill" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-section-more mb-1">SAMPLE RESPONSE</p>
+<p class="font-headline-h3 text-headline-h3 italic">"Xin chào bạn nhỏ! Bi đã sẵn sàng để chơi cùng bạn rồi nè!"</p>
+</div>
+</div>
+<!-- Puppet Master Card -->
+<div class="bg-card-light dark:bg-card-dark p-xl rounded-22px shadow-md flex flex-col gap-lg flex-1">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-section-more" data-icon="record_voice_over">record_voice_over</span>
+<h3 class="font-headline-h2 text-headline-h2">Nhận diện Robot</h3>
+</div>
+<textarea class="w-full min-h-[100px] bg-surface-container-low dark:bg-bg-dark border-2 border-outline-variant dark:border-border-dark rounded-xl p-md focus:border-section-more outline-none transition-colors font-body-base resize-none" placeholder="Type what Bi should say..."></textarea>
+<div class="flex flex-wrap gap-xs">
+<button class="px-sm py-1 bg-surface-container-high dark:bg-surface-container-highest rounded-full font-label-caps text-label-caps hover:bg-section-more hover:text-white transition-colors">TIME TO SLEEP!</button>
+<button class="px-sm py-1 bg-surface-container-high dark:bg-surface-container-highest rounded-full font-label-caps text-label-caps hover:bg-section-more hover:text-white transition-colors">LUNCH TIME!</button>
+<button class="px-sm py-1 bg-surface-container-high dark:bg-surface-container-highest rounded-full font-label-caps text-label-caps hover:bg-section-more hover:text-white transition-colors">STUDY TIME!</button>
+</div>
+<button class="w-full flex items-center justify-center gap-md h-12 bg-section-more text-white font-bold rounded-xl hover:scale-[0.97] transition-transform shadow-lg shadow-section-more/20">
+<span class="material-symbols-outlined" data-icon="megaphone">speaker_phone</span>
+<span class="font-headline-h3">Send to Bi</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom spacing for mobile -->
+<div class="h-bottom-nav-h lg:hidden"></div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full h-bottom-nav-h z-50 flex justify-around items-center px-sm pb-safe bg-surface/80 dark:bg-bg-dark/80 backdrop-blur-md rounded-t-xl border-t border-outline-variant dark:border-border-dark">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-text-muted-dark active:bg-surface-container-high transition-transform scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps">Trang chủ</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-text-muted-dark active:bg-surface-container-high transition-transform scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+<span class="font-label-caps text-label-caps">Monitor</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-text-muted-dark active:bg-surface-container-high transition-transform scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-caps text-label-caps">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-text-muted-dark active:bg-surface-container-high transition-transform scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+<span class="font-label-caps text-label-caps">Journal</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed font-bold bg-primary-soft dark:bg-primary-dark/20 rounded-full px-4 py-1 active:bg-surface-container-high transition-transform scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-caps text-label-caps">Thêm</span>
+</a>
+</nav>
+</body></html>

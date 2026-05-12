@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Robot Bi Parent App - Đăng ký</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "secondary-fixed-dim": "#4edea3",
+                  "on-tertiary-fixed-variant": "#7d2d00",
+                  "tertiary-fixed-dim": "#ffb596",
+                  "surface-bright": "#faf8ff",
+                  "danger": "#EF4444",
+                  "primary-fixed-dim": "#b4c5ff",
+                  "surface-container": "#ededf9",
+                  "border-light": "#E5EEFB",
+                  "warning": "#F59E0B",
+                  "primary-fixed": "#dbe1ff",
+                  "section-home": "#2563EB",
+                  "playful-lavender": "#C77DFF",
+                  "card-light": "#FFFFFF",
+                  "border-dark": "#334155",
+                  "on-error-container": "#93000a",
+                  "on-error": "#ffffff",
+                  "playful-sunshine": "#FFD93D",
+                  "success": "#22C55E",
+                  "error-container": "#ffdad6",
+                  "background": "#faf8ff",
+                  "on-tertiary-fixed": "#360f00",
+                  "card-dark": "#1E293B",
+                  "playful-coral": "#FF6B6B",
+                  "on-surface-variant": "#434655",
+                  "on-secondary-fixed": "#002113",
+                  "on-primary": "#ffffff",
+                  "text-primary-light": "#0F172A",
+                  "outline-variant": "#c3c6d7",
+                  "on-secondary-container": "#00714d",
+                  "surface": "#faf8ff",
+                  "primary-soft": "#DBEAFE",
+                  "secondary-fixed": "#6ffbbe",
+                  "on-background": "#191b23",
+                  "surface-tint": "#0053db",
+                  "on-tertiary-container": "#ffede6",
+                  "inverse-on-surface": "#f0f0fb",
+                  "surface-variant": "#e1e2ed",
+                  "on-tertiary": "#ffffff",
+                  "tertiary-fixed": "#ffdbcd",
+                  "section-monitor": "#0EA5E9",
+                  "text-primary-dark": "#F1F5F9",
+                  "on-primary-container": "#eeefff",
+                  "section-more": "#F59E0B",
+                  "surface-dim": "#d9d9e5",
+                  "section-learn": "#10B981",
+                  "on-secondary-fixed-variant": "#005236",
+                  "on-primary-fixed-variant": "#003ea8",
+                  "primary-dark": "#1D4ED8",
+                  "inverse-surface": "#2e3039",
+                  "surface-container-highest": "#e1e2ed",
+                  "primary-container": "#2563eb",
+                  "outline": "#737686",
+                  "surface-container-high": "#e7e7f3",
+                  "on-secondary": "#ffffff",
+                  "error": "#ba1a1a",
+                  "text-muted-dark": "#94A3B8",
+                  "inverse-primary": "#b4c5ff",
+                  "on-primary-fixed": "#00174b",
+                  "bg-light": "#F3F7FF",
+                  "bg-dark": "#0F172A",
+                  "surface-container-lowest": "#ffffff",
+                  "on-surface": "#191b23",
+                  "playful-mint": "#6BCB77",
+                  "tertiary-container": "#bc4800",
+                  "secondary": "#006c49",
+                  "surface-container-low": "#f3f3fe",
+                  "section-journal": "#8B5CF6",
+                  "secondary-container": "#6cf8bb",
+                  "text-muted-light": "#64748B",
+                  "tertiary": "#943700",
+                  "primary": "#004ac6"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px",
+                  "2xl": "1.375rem"
+          },
+          "spacing": {
+                  "md": "12px",
+                  "sidebar-w": "240px",
+                  "bottom-nav-h": "68px",
+                  "2xl": "32px",
+                  "sm": "8px",
+                  "sidebar-collapsed": "64px",
+                  "lg": "16px",
+                  "xs": "4px",
+                  "header-h": "64px",
+                  "xl": "24px"
+          },
+          "fontFamily": {
+                  "headline-h1": [
+                          "Nunito"
+                  ],
+                  "body-small": [
+                          "Nunito"
+                  ],
+                  "headline-h3": [
+                          "Nunito"
+                  ],
+                  "caption": [
+                          "Nunito"
+                  ],
+                  "body-base": [
+                          "Nunito"
+                  ],
+                  "label-caps": [
+                          "Nunito"
+                  ],
+                  "headline-h2": [
+                          "Nunito"
+                  ],
+                  "display-hero": [
+                          "Nunito"
+                  ]
+          },
+          "fontSize": {
+                  "headline-h1": [
+                          "28px",
+                          {
+                                  "lineHeight": "1.3",
+                                  "fontWeight": "800"
+                          }
+                  ],
+                  "body-small": [
+                          "13px",
+                          {
+                                  "lineHeight": "1.5",
+                                  "fontWeight": "400"
+                          }
+                  ],
+                  "headline-h3": [
+                          "16px",
+                          {
+                                  "lineHeight": "1.5",
+                                  "fontWeight": "600"
+                          }
+                  ],
+                  "caption": [
+                          "12px",
+                          {
+                                  "lineHeight": "1.4",
+                                  "fontWeight": "400"
+                          }
+                  ],
+                  "body-base": [
+                          "15px",
+                          {
+                                  "lineHeight": "1.6",
+                                  "fontWeight": "400"
+                          }
+                  ],
+                  "label-caps": [
+                          "11px",
+                          {
+                                  "lineHeight": "1",
+                                  "letterSpacing": "0.8px",
+                                  "fontWeight": "700"
+                          }
+                  ],
+                  "headline-h2": [
+                          "20px",
+                          {
+                                  "lineHeight": "1.4",
+                                  "fontWeight": "700"
+                          }
+                  ],
+                  "display-hero": [
+                          "36px",
+                          {
+                                  "lineHeight": "1.2",
+                                  "fontWeight": "900"
+                          }
+                  ]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Prevent scrolling on desktop/tablet as per guidelines */
+    body {
+      overflow: hidden;
+    }
+    @media (max-width: 768px) {
+      body {
+        overflow-y: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-[#2563EB] to-[#1e40af] min-h-screen w-full flex items-center justify-center p-md text-text-primary-light font-body-base">
+<!-- Registration Card -->
+<main class="w-full max-w-[420px] bg-card-light dark:bg-card-dark rounded-2xl p-[32px] shadow-[0_24px_60px_rgba(15,23,42,0.16)] flex flex-col gap-xl relative z-10">
+<!-- Step Indicator -->
+<div class="flex items-center gap-sm w-full">
+<div aria-label="Step 1 active" class="h-2 flex-1 bg-primary rounded-full"></div>
+<div aria-label="Step 2 inactive" class="h-2 flex-1 bg-surface-variant dark:bg-border-dark rounded-full"></div>
+</div>
+<!-- Header Section -->
+<header class="flex flex-col gap-sm">
+<div class="flex items-center justify-between">
+<h1 class="font-headline-h1 text-[24px] text-text-primary-light dark:text-text-primary-dark">Tạo tài khoản</h1>
+<span class="bg-primary-soft text-primary-dark font-label-caps text-label-caps px-md py-sm rounded-full">Bước 1 / 2</span>
+</div>
+<p class="font-body-small text-body-small text-text-muted-light dark:text-text-muted-dark">Thiết lập không gian an toàn cho gia đình bạn.</p>
+</header>
+<!-- Form -->
+<form class="flex flex-col gap-md">
+<!-- Tên gia đình -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant dark:text-text-muted-dark">Tên gia đình</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-md text-outline dark:text-text-muted-dark" style="font-variation-settings: 'FILL' 0;">group</span>
+<input class="w-full h-[48px] pl-[40px] pr-md rounded-lg border-2 border-border-light dark:border-border-dark bg-surface dark:bg-inverse-surface text-text-primary-light dark:text-text-primary-dark focus:border-primary focus:ring-0 transition-colors font-body-base text-body-base placeholder:text-text-muted-light" placeholder="VD: Gia đình Nguyễn" type="text"/>
+</div>
+</div>
+<!-- Tên đăng nhập -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant dark:text-text-muted-dark">Tên đăng nhập</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-md text-outline dark:text-text-muted-dark" style="font-variation-settings: 'FILL' 0;">person</span>
+<input class="w-full h-[48px] pl-[40px] pr-md rounded-lg border-2 border-border-light dark:border-border-dark bg-surface dark:bg-inverse-surface text-text-primary-light dark:text-text-primary-dark focus:border-primary focus:ring-0 transition-colors font-body-base text-body-base placeholder:text-text-muted-light" placeholder="Nhập tên đăng nhập" type="text"/>
+</div>
+</div>
+<!-- Mật khẩu -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant dark:text-text-muted-dark">Mật khẩu</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-md text-outline dark:text-text-muted-dark" style="font-variation-settings: 'FILL' 0;">lock</span>
+<input class="w-full h-[48px] pl-[40px] pr-md rounded-lg border-2 border-border-light dark:border-border-dark bg-surface dark:bg-inverse-surface text-text-primary-light dark:text-text-primary-dark focus:border-primary focus:ring-0 transition-colors font-body-base text-body-base placeholder:text-text-muted-light" placeholder="Tạo mật khẩu" type="password"/>
+</div>
+<!-- Password Strength Bar (Mocked State: Medium) -->
+<div class="flex gap-[2px] h-1 mt-xs rounded-full overflow-hidden">
+<div class="h-full flex-1 bg-danger"></div>
+<div class="h-full flex-1 bg-warning"></div>
+<div class="h-full flex-1 bg-surface-variant dark:bg-border-dark"></div>
+</div>
+</div>
+<!-- Xác nhận mật khẩu -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant dark:text-text-muted-dark">Xác nhận mật khẩu</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-md text-outline dark:text-text-muted-dark" style="font-variation-settings: 'FILL' 0;">lock</span>
+<input class="w-full h-[48px] pl-[40px] pr-md rounded-lg border-2 border-border-light dark:border-border-dark bg-surface dark:bg-inverse-surface text-text-primary-light dark:text-text-primary-dark focus:border-primary focus:ring-0 transition-colors font-body-base text-body-base placeholder:text-text-muted-light" placeholder="Nhập lại mật khẩu" type="password"/>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-lg mt-md">
+<button class="w-full h-[48px] bg-primary hover:bg-primary-dark text-on-primary font-headline-h3 text-headline-h3 rounded-[12px] flex items-center justify-center gap-sm transition-transform active:scale-95 shadow-md" type="button">
+<span>Tiếp theo</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
+</button>
+<a class="text-center font-body-small text-body-small text-primary hover:text-primary-dark dark:text-primary-fixed-dim dark:hover:text-primary-fixed transition-colors" href="#">
+          Đã có tài khoản? Đăng nhập
+        </a>
+</div>
+</form>
+</main>
+<!-- Decorative background elements (optional, adding some depth behind the card) -->
+<div class="absolute inset-0 z-0 pointer-events-none overflow-hidden flex items-center justify-center opacity-50">
+<div class="w-[600px] h-[600px] bg-playful-lavender rounded-full blur-[100px] mix-blend-overlay absolute -top-1/4 -right-1/4"></div>
+<div class="w-[500px] h-[500px] bg-section-monitor rounded-full blur-[80px] mix-blend-overlay absolute -bottom-1/4 -left-1/4"></div>
+</div>
+</body></html>

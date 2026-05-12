@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Robot Bi Parent App - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#00714d",
+                        "outline-variant": "#c3c6d7",
+                        "section-more": "#F59E0B",
+                        "inverse-surface": "#2e3039",
+                        "secondary": "#006c49",
+                        "section-monitor": "#0EA5E9",
+                        "surface-container-high": "#e7e7f3",
+                        "playful-lavender": "#C77DFF",
+                        "warning": "#F59E0B",
+                        "section-learn": "#10B981",
+                        "secondary-container": "#6cf8bb",
+                        "background": "#faf8ff",
+                        "on-primary-container": "#eeefff",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f0f0fb",
+                        "surface": "#faf8ff",
+                        "tertiary": "#943700",
+                        "tertiary-fixed": "#ffdbcd",
+                        "bg-light": "#F3F7FF",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-surface-variant": "#434655",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e1e2ed",
+                        "surface-container": "#ededf9",
+                        "primary": "#004ac6",
+                        "playful-mint": "#6BCB77",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "success": "#22C55E",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "border-light": "#E5EEFB",
+                        "on-surface": "#191b23",
+                        "bg-dark": "#0F172A",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-dim": "#d9d9e5",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-tertiary-container": "#ffede6",
+                        "on-background": "#191b23",
+                        "primary-dark": "#1D4ED8",
+                        "surface-tint": "#0053db",
+                        "on-secondary-fixed": "#002113",
+                        "on-primary": "#ffffff",
+                        "border-dark": "#334155",
+                        "danger": "#EF4444",
+                        "on-primary-fixed": "#00174b",
+                        "text-primary-dark": "#F1F5F9",
+                        "surface-container-low": "#f3f3fe",
+                        "text-primary-light": "#0F172A",
+                        "inverse-primary": "#b4c5ff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "playful-coral": "#FF6B6B",
+                        "card-light": "#FFFFFF",
+                        "surface-bright": "#faf8ff",
+                        "section-journal": "#8B5CF6",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary-container": "#bc4800",
+                        "primary-container": "#2563eb",
+                        "card-dark": "#1E293B",
+                        "text-muted-dark": "#94A3B8",
+                        "primary-soft": "#DBEAFE",
+                        "text-muted-light": "#64748B",
+                        "section-home": "#2563EB",
+                        "outline": "#737686",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e1e2ed",
+                        "playful-sunshine": "#FFD93D",
+                        "on-tertiary-fixed": "#360f00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.375rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "header-h": "64px",
+                        "sidebar-collapsed": "64px",
+                        "xl": "24px",
+                        "sm": "8px",
+                        "sidebar-w": "240px",
+                        "2xl": "32px",
+                        "md": "12px",
+                        "bottom-nav-h": "68px",
+                        "lg": "16px"
+                    },
+                    "fontFamily": {
+                        "caption": ["Nunito"],
+                        "label-caps": ["Nunito"],
+                        "display-hero": ["Nunito"],
+                        "headline-h3": ["Nunito"],
+                        "headline-h2": ["Nunito"],
+                        "headline-h1": ["Nunito"],
+                        "body-small": ["Nunito"],
+                        "body-base": ["Nunito"]
+                    },
+                    "fontSize": {
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "label-caps": ["11px", { "lineHeight": "1", "letterSpacing": "0.8px", "fontWeight": "700" }],
+                        "display-hero": ["36px", { "lineHeight": "1.2", "fontWeight": "900" }],
+                        "headline-h3": ["16px", { "lineHeight": "1.5", "fontWeight": "600" }],
+                        "headline-h2": ["20px", { "lineHeight": "1.4", "fontWeight": "700" }],
+                        "headline-h1": ["28px", { "lineHeight": "1.3", "fontWeight": "800" }],
+                        "body-small": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-base": ["15px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    },
+                    "boxShadow": {
+                        'soft': '0 16px 40px rgba(15,23,42,0.06)',
+                        'modal': '0 24px 60px rgba(15,23,42,0.16)'
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #475569;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-bg-light dark:bg-bg-dark h-screen w-full overflow-hidden text-on-surface dark:text-text-primary-dark font-body-base">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-header-h px-lg w-full fixed top-0 z-40 lg:pl-[240px] bg-surface dark:bg-bg-dark shadow-sm dark:shadow-none transition-colors duration-200">
+<div class="flex items-center gap-sm lg:hidden">
+<span class="font-display-hero text-headline-h2 font-black text-primary dark:text-primary-fixed-dim">Robot Bi</span>
+</div>
+<div class="hidden md:flex flex-col justify-center h-full">
+<h1 class="font-headline-h1 text-headline-h1 text-on-surface dark:text-text-primary-dark">Xin chào, Phụ huynh! 👋</h1>
+<p class="font-body-small text-body-small text-text-muted-light dark:text-text-muted-dark">Thứ Sáu, 09/05/2025</p>
+</div>
+<div class="flex items-center gap-md">
+<button aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center rounded-full hover:bg-primary-soft dark:hover:bg-inverse-surface transition-colors active:scale-95 transition-transform duration-200 text-primary dark:text-primary-fixed-dim">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-danger rounded-full border-2 border-surface dark:border-bg-dark"></span>
+</button>
+<button aria-label="Dark Mode Toggle" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-primary-soft dark:hover:bg-inverse-surface transition-colors active:scale-95 transition-transform duration-200 text-primary dark:text-primary-fixed-dim">
+<span class="material-symbols-outlined text-[24px]">dark_mode</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-border-light dark:border-border-dark flex-shrink-0 cursor-pointer">
+<img alt="Parent Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc9isbr0j32Ou0JSFy7m6ilrH9eUzqKpq1LT4en4LabEoUQW2vOZua06quEq_ZPMY8V_whCL0x9enPO2QRjIpKRPpk0xvTwIHHXPGRwGH7KCzN-8yaelGmsvmUBnSYZjZpaLoScorNJqvtH3I9gv_I8JyM52Dlrmu7W-zeWvYR86ISKI-2JepYFM9YA9YgnINvtIaN0NZLXnjaEAjAH1wX_HYZacigS4Ekud7RM4jp-koS7gJx5bdV6x7iZuEF5u0ehWwnab4kvI08"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<nav class="fixed left-0 top-0 h-full w-sidebar-w flex flex-col p-md z-50 bg-surface-container-low dark:bg-card-dark hidden lg:flex border-r border-border-light dark:border-border-dark transition-colors duration-200">
+<div class="flex items-center gap-md px-sm py-lg mb-xl">
+<div class="w-12 h-12 bg-primary-soft dark:bg-primary-dark rounded-xl flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[28px]" data-weight="fill">smart_toy</span>
+</div>
+<div class="flex flex-col">
+<span class="font-display-hero text-headline-h2 font-black text-primary dark:text-primary-fixed-dim">Robot Bi</span>
+<span class="font-caption text-caption text-success flex items-center gap-1">
+<span class="w-2 h-2 bg-success rounded-full animate-pulse"></span>
+                    Đang trực tuyến
+                </span>
+</div>
+</div>
+<div class="flex flex-col gap-sm flex-1">
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container font-bold rounded-xl hover:scale-[1.02] active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="font-body-base text-body-base">Trang chủ</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-xl hover:scale-[1.02] active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-[24px]">videocam</span>
+<span class="font-body-base text-body-base">Giám sát</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-xl hover:scale-[1.02] active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-[24px]">school</span>
+<span class="font-body-base text-body-base">Học tập</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-xl hover:scale-[1.02] active:scale-95 transition-all" href="#"><span class="material-symbols-outlined text-[24px]">book</span>
+<span class="font-body-base text-body-base">Nhật ký</span></a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-xl hover:scale-[1.02] active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-[24px]">more_horiz</span>
+<span class="font-body-base text-body-base">Thêm</span>
+</a>
+</div>
+<div class="flex flex-col gap-sm mt-auto pt-md border-t border-border-light dark:border-border-dark">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-xl hover:scale-[1.02] active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="font-body-base text-body-base">Cài đặt</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface rounded-xl hover:scale-[1.02] active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined text-[24px]">help_outline</span>
+<span class="font-body-base text-body-base">Hỗ trợ</span>
+</a>
+</div>
+</nav>
+<!-- BottomNavBar (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full h-bottom-nav-h flex justify-around items-center px-xs pb-safe z-50 lg:hidden bg-surface dark:bg-card-dark shadow-[0_-4px_20px_rgba(0,0,0,0.05)] rounded-t-xl transition-colors duration-200">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full p-2 scale-110 active:bg-primary-soft transition-all duration-300 min-w-[44px]" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="font-label-caps text-label-caps mt-1">Trang chủ</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-text-muted-dark active:bg-primary-soft transition-all duration-300 min-w-[44px]" href="#">
+<span class="material-symbols-outlined text-[24px]">videocam</span>
+<span class="font-label-caps text-label-caps mt-1">Giám sát</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-text-muted-dark active:bg-primary-soft transition-all duration-300 min-w-[44px]" href="#">
+<span class="material-symbols-outlined text-[24px]">school</span>
+<span class="font-label-caps text-label-caps mt-1">Học tập</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-text-muted-dark active:bg-primary-soft transition-all duration-300 min-w-[44px]" href="#"><span class="material-symbols-outlined text-[24px]">book</span>
+<span class="font-label-caps text-label-caps mt-1">Nhật ký</span></a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-text-muted-dark active:bg-primary-soft transition-all duration-300 min-w-[44px]" href="#">
+<span class="material-symbols-outlined text-[24px]">grid_view</span>
+<span class="font-label-caps text-label-caps mt-1">Thêm</span>
+</a>
+</nav>
+<!-- Main Content Canvas -->
+<main class="h-full w-full pt-[80px] lg:pt-[88px] lg:pl-[264px] pr-lg pb-[84px] lg:pb-lg overflow-hidden flex flex-col gap-lg transition-all duration-200">
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-3 grid-rows-[auto_1fr] gap-lg h-full max-h-full">
+<!-- Widget 1: Hero (Robot Status) -->
+<div class="md:col-span-2 bg-card-light dark:bg-card-dark rounded-2xl shadow-soft flex flex-col p-xl relative overflow-hidden border border-border-light dark:border-border-dark group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-primary-soft/50 to-transparent dark:from-inverse-surface/30 dark:to-transparent rounded-bl-full -z-10 pointer-events-none"></div>
+<div class="flex flex-col md:flex-row gap-xl flex-1 items-center">
+<!-- Left: Robot Illustration -->
+<div class="w-32 h-32 md:w-40 md:h-40 flex-shrink-0 flex items-center justify-center bg-surface-container-low dark:bg-inverse-surface rounded-full">
+<img alt="Robot Bi Mascot" class="w-24 h-24 object-contain animate-float" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhA4uQB-9bPvbvy3vZuZZozcoN_x8QGivqrSw29rRsmwGTHzOilBRPGQ6ZKFuddlqT7wTZsPmbtd9G21yyxF8lbGSZ7TqA_mNCTpI12fQCEyezrb0JAZKOpmD9wZj6csW9ARzihZOJTJJ7XWG7L5A6-SYI1Jd8Rt3lD3aV0cEop26FbpkRce4YCsVrejVYQhWUf9tgTnirGjyZqaw6nvgysxajCxoUXbYc8qFhmZ2oSrOmffL2S8uS9JerOLd7WITf0B8ghb8K_fBh"/>
+</div>
+<!-- Center: Status Info -->
+<div class="flex-1 flex flex-col items-center md:items-start text-center md:text-left">
+<div class="flex items-center gap-sm mb-sm">
+<span class="w-3 h-3 bg-success rounded-full animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.6)]"></span>
+<span class="font-headline-h3 text-headline-h3 text-success">Đang hoạt động</span>
+</div>
+<h2 class="font-display-hero text-headline-h2 text-text-primary-light dark:text-text-primary-dark mb-md">Robot Bi Đang Sẵn Sàng</h2>
+<div class="flex flex-wrap items-center justify-center md:justify-start gap-md">
+<div class="flex items-center gap-xs bg-surface-container-low dark:bg-inverse-surface px-md py-sm rounded-lg border border-border-light dark:border-border-dark">
+<span class="material-symbols-outlined text-success">battery_full</span>
+<span class="font-headline-h3 text-headline-h3">87%</span>
+</div>
+<div class="flex items-center gap-xs bg-surface-container-low dark:bg-inverse-surface px-md py-sm rounded-lg border border-border-light dark:border-border-dark">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">wifi</span>
+<span class="font-body-small text-body-small text-text-muted-light dark:text-text-muted-dark">Gia đình Bi 5G</span>
+</div>
+</div>
+</div>
+<!-- Right: Quick Actions -->
+<div class="flex flex-col gap-sm w-full md:w-auto">
+<button class="bg-primary hover:bg-primary-dark dark:bg-primary-container dark:hover:bg-primary text-on-primary font-headline-h3 py-md px-lg rounded-xl flex items-center justify-center gap-sm transition-transform hover:scale-[1.02] active:scale-[0.97] min-h-[48px]">
+<span class="material-symbols-outlined" data-weight="fill">videocam</span>
+                            Xem camera
+                        </button>
+<button class="bg-primary-soft dark:bg-inverse-surface text-primary dark:text-primary-fixed-dim hover:bg-primary-fixed dark:hover:bg-surface-container-high font-headline-h3 py-md px-lg rounded-xl flex items-center justify-center gap-sm transition-transform hover:scale-[1.02] active:scale-[0.97] min-h-[48px]">
+<span class="material-symbols-outlined">mic</span>
+                            Nói với bé
+                        </button>
+<button class="bg-primary-soft dark:bg-inverse-surface text-primary dark:text-primary-fixed-dim hover:bg-primary-fixed dark:hover:bg-surface-container-high font-headline-h3 py-md px-lg rounded-xl flex items-center justify-center gap-sm transition-transform hover:scale-[1.02] active:scale-[0.97] min-h-[48px]">
+<span class="material-symbols-outlined">record_voice_over</span>
+                            Bi nói thay mẹ
+                        </button>
+</div>
+</div>
+<div class="mt-xl pt-md border-t border-border-light dark:border-border-dark flex justify-between items-center">
+<span class="font-body-base text-body-base text-text-muted-light dark:text-text-muted-dark">Sao tích lũy:</span>
+<span class="font-headline-h1 text-headline-h1 text-playful-sunshine flex items-center gap-xs">
+                        1,250 <span class="material-symbols-outlined text-[28px]" data-weight="fill">star</span>
+</span>
+</div>
+</div>
+<!-- Widget 2: Alerts -->
+<div class="col-span-1 bg-card-light dark:bg-card-dark rounded-2xl shadow-soft flex flex-col border-2 border-success/30 dark:border-success/20 p-xl h-full">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-text-primary-light dark:text-text-primary-dark">notification_important</span>
+<h3 class="font-headline-h2 text-headline-h2 text-text-primary-light dark:text-text-primary-dark">Cảnh Báo</h3>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center text-center px-sm">
+<div class="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-success text-[32px]" data-weight="fill">shield</span>
+</div>
+<p class="font-body-base text-body-base text-text-muted-light dark:text-text-muted-dark leading-relaxed">
+                        Không có cảnh báo an ninh nào hôm nay.<br/>Bé đang an toàn! 💙
+                    </p>
+</div>
+</div>
+<!-- Row 2 -->
+<!-- Widget 3: Today's Stats -->
+<div class="col-span-1 bg-card-light dark:bg-card-dark rounded-2xl shadow-soft flex flex-col p-xl border border-border-light dark:border-border-dark h-full">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-text-primary-light dark:text-text-primary-dark">insert_chart</span>
+<h3 class="font-headline-h2 text-headline-h2 text-text-primary-light dark:text-text-primary-dark">Hôm Nay</h3>
+</div>
+<div class="grid grid-cols-2 gap-md flex-1">
+<div class="bg-surface-container-low dark:bg-inverse-surface rounded-xl p-md flex flex-col justify-between border border-border-light/50 dark:border-border-dark/50">
+<div class="flex items-center gap-xs text-playful-coral mb-sm">
+<span class="material-symbols-outlined text-[20px]">task_alt</span>
+<span class="font-label-caps text-label-caps">Nhiệm Vụ</span>
+</div>
+<div class="font-headline-h2 text-headline-h2 text-text-primary-light dark:text-text-primary-dark">3/5</div>
+<div class="w-full bg-border-light dark:bg-border-dark rounded-full h-1.5 overflow-hidden">
+<div class="bg-playful-coral h-full rounded-full" style="width: 60%"></div>
+</div>
+</div>
+<div class="bg-surface-container-low dark:bg-inverse-surface rounded-xl p-md flex flex-col justify-between border border-border-light/50 dark:border-border-dark/50">
+<div class="flex items-center gap-xs text-section-learn mb-sm">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span class="font-label-caps text-label-caps">Bài Học</span>
+</div>
+<div class="font-headline-h2 text-headline-h2 text-text-primary-light dark:text-text-primary-dark">2 bài</div>
+<div class="font-caption text-caption text-text-muted-light dark:text-text-muted-dark">+1 so với hqa</div>
+</div>
+<div class="bg-surface-container-low dark:bg-inverse-surface rounded-xl p-md flex flex-col justify-between border border-border-light/50 dark:border-border-dark/50">
+<div class="flex items-center gap-xs text-section-monitor mb-sm">
+<span class="material-symbols-outlined text-[20px]">sort_by_alpha</span>
+<span class="font-label-caps text-label-caps">Từ Vựng</span>
+</div>
+<div class="font-headline-h2 text-headline-h2 text-text-primary-light dark:text-text-primary-dark">12 từ</div>
+<div class="font-caption text-caption text-text-muted-light dark:text-text-muted-dark">Tiếng Anh</div>
+</div>
+<div class="bg-surface-container-low dark:bg-inverse-surface rounded-xl p-md flex flex-col justify-between border border-border-light/50 dark:border-border-dark/50">
+<div class="flex items-center gap-xs text-section-journal mb-sm">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+<span class="font-label-caps text-label-caps">Thời Gian</span>
+</div>
+<div class="font-headline-h2 text-headline-h2 text-text-primary-light dark:text-text-primary-dark">1h 25m</div>
+<div class="font-caption text-caption text-text-muted-light dark:text-text-muted-dark">Tương tác</div>
+</div>
+</div>
+</div>
+<!-- Widget 4: Recent Activity -->
+<div class="col-span-1 bg-card-light dark:bg-card-dark rounded-2xl shadow-soft flex flex-col p-xl border border-border-light dark:border-border-dark h-full">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-text-primary-light dark:text-text-primary-dark">history</span>
+<h3 class="font-headline-h2 text-headline-h2 text-text-primary-light dark:text-text-primary-dark">Hoạt Động Gần Đây</h3>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar pr-sm flex flex-col gap-md">
+<div class="flex gap-md">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 bg-primary rounded-full mt-2"></div>
+<div class="w-0.5 h-full bg-border-light dark:bg-border-dark mt-1"></div>
+</div>
+<div class="flex-1 pb-sm">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-headline-h3 text-headline-h3 text-text-primary-light dark:text-text-primary-dark">Bé bắt đầu học Tiếng Anh</span>
+<span class="font-caption text-caption text-text-muted-light dark:text-text-muted-dark">10:15</span>
+</div>
+<span class="inline-block px-2 py-0.5 bg-primary-soft dark:bg-inverse-surface text-primary dark:text-primary-fixed-dim text-[10px] rounded font-bold uppercase tracking-wide">Học Tập</span>
+</div>
+</div>
+<div class="flex gap-md">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 bg-warning rounded-full mt-2"></div>
+<div class="w-0.5 h-full bg-border-light dark:bg-border-dark mt-1"></div>
+</div>
+<div class="flex-1 pb-sm">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-headline-h3 text-headline-h3 text-text-primary-light dark:text-text-primary-dark">Phát hiện tiếng khóc</span>
+<span class="font-caption text-caption text-text-muted-light dark:text-text-muted-dark">09:30</span>
+</div>
+<span class="font-body-small text-body-small text-success flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">check_circle</span> Đã xử lý</span>
+</div>
+</div>
+<div class="flex gap-md">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 bg-secondary rounded-full mt-2"></div>
+<div class="w-0.5 h-full bg-border-light dark:bg-border-dark mt-1"></div>
+</div>
+<div class="flex-1 pb-sm">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-headline-h3 text-headline-h3 text-text-primary-light dark:text-text-primary-dark">Người quen: Mẹ</span>
+<span class="font-caption text-caption text-text-muted-light dark:text-text-muted-dark">08:45</span>
+</div>
+</div>
+</div>
+<div class="flex gap-md">
+<div class="flex flex-col items-center">
+<div class="w-2 h-2 bg-surface-variant dark:bg-border-dark rounded-full mt-2"></div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-headline-h3 text-headline-h3 text-text-primary-light dark:text-text-primary-dark">Bi đã thức dậy</span>
+<span class="font-caption text-caption text-text-muted-light dark:text-text-muted-dark">07:00</span>
+</div>
+</div>
+</div>
+</div>
+<a class="mt-md pt-sm border-t border-border-light dark:border-border-dark font-headline-h3 text-primary dark:text-primary-fixed-dim hover:text-primary-dark flex items-center justify-end gap-xs transition-colors" href="#">
+                    Xem tất cả <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+</div>
+<!-- Widget 5: Focus / Important Events -->
+<div class="col-span-1 bg-card-light dark:bg-card-dark rounded-2xl shadow-soft flex flex-col p-xl border border-border-light dark:border-border-dark h-full">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-text-primary-light dark:text-text-primary-dark">star</span>
+<h3 class="font-headline-h2 text-headline-h2 text-text-primary-light dark:text-text-primary-dark">Sự Kiện Quan Trọng</h3>
+</div>
+<div class="bg-playful-sunshine/20 dark:bg-playful-sunshine/10 rounded-xl p-md mb-lg border border-playful-sunshine/30 flex flex-col items-center text-center relative overflow-hidden">
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-[80px] text-playful-sunshine/20" data-weight="fill">cake</span>
+<span class="font-headline-h2 text-headline-h2 text-text-primary-light dark:text-text-primary-dark mb-xs relative z-10">🎂 Sinh nhật bé sắp tới</span>
+<span class="font-body-small text-body-small text-text-muted-light dark:text-text-muted-dark relative z-10 mb-md">Ngày 15/05</span>
+<button class="bg-surface dark:bg-inverse-surface border border-border-light dark:border-border-dark text-text-primary-light dark:text-text-primary-dark font-headline-h3 py-sm px-lg rounded-xl hover:bg-surface-container-high transition-colors w-full min-h-[44px] relative z-10">
+                        Chuẩn bị quà
+                    </button>
+</div>
+<div class="mt-auto">
+<div class="flex justify-between items-end mb-sm">
+<span class="font-headline-h3 text-headline-h3 text-text-primary-light dark:text-text-primary-dark">Mục tiêu tuần</span>
+<span class="font-headline-h3 text-headline-h3 text-primary dark:text-primary-fixed-dim">80%</span>
+</div>
+<div class="font-body-small text-body-small text-text-muted-light dark:text-text-muted-dark mb-sm">Từ vựng đạt được</div>
+<div class="w-full bg-border-light dark:bg-border-dark rounded-full h-2 overflow-hidden">
+<div class="bg-primary dark:bg-primary-fixed-dim h-full rounded-full" style="width: 80%"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

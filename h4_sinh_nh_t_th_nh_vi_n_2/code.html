@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Nunito', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e1e2ed; border-radius: 10px; }
+        .dark ::-webkit-scrollbar-thumb { background: #334155; }
+        .bento-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: repeat(12, 1fr);
+            gap: 24px;
+            height: calc(100vh - 120px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "text-primary-light": "#0F172A",
+                        "text-muted-dark": "#94A3B8",
+                        "secondary": "#006c49",
+                        "section-journal": "#8B5CF6",
+                        "inverse-on-surface": "#f0f0fb",
+                        "danger": "#EF4444",
+                        "success": "#22C55E",
+                        "bg-dark": "#0F172A",
+                        "surface-container-highest": "#e1e2ed",
+                        "section-monitor": "#0EA5E9",
+                        "tertiary": "#943700",
+                        "text-primary-dark": "#F1F5F9",
+                        "on-error-container": "#93000a",
+                        "playful-sunshine": "#FFD93D",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-surface": "#191b23",
+                        "on-primary-container": "#eeefff",
+                        "on-tertiary-container": "#ffede6",
+                        "inverse-surface": "#2e3039",
+                        "text-muted-light": "#64748B",
+                        "primary-dark": "#1D4ED8",
+                        "primary-fixed": "#dbe1ff",
+                        "border-dark": "#334155",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-secondary": "#ffffff",
+                        "playful-coral": "#FF6B6B",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container-high": "#e7e7f3",
+                        "primary-container": "#2563eb",
+                        "section-more": "#F59E0B",
+                        "section-home": "#2563EB",
+                        "bg-light": "#F3F7FF",
+                        "background": "#faf8ff",
+                        "section-learn": "#10B981",
+                        "on-surface-variant": "#434655",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-tertiary-fixed": "#360f00",
+                        "secondary-fixed": "#6ffbbe",
+                        "surface-container-low": "#f3f3fe",
+                        "tertiary-container": "#bc4800",
+                        "error": "#ba1a1a",
+                        "primary": "#004ac6",
+                        "on-primary-fixed": "#00174b",
+                        "on-secondary-container": "#00714d",
+                        "tertiary-fixed": "#ffdbcd",
+                        "surface-tint": "#0053db",
+                        "card-light": "#FFFFFF",
+                        "on-background": "#191b23",
+                        "playful-mint": "#6BCB77",
+                        "surface-variant": "#e1e2ed",
+                        "border-light": "#E5EEFB",
+                        "surface": "#faf8ff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#002113",
+                        "on-primary": "#ffffff",
+                        "card-dark": "#1E293B",
+                        "surface-container-lowest": "#ffffff",
+                        "playful-lavender": "#C77DFF",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "surface-container": "#ededf9",
+                        "secondary-container": "#6cf8bb",
+                        "outline": "#737686",
+                        "outline-variant": "#c3c6d7",
+                        "primary-soft": "#DBEAFE",
+                        "error-container": "#ffdad6",
+                        "warning": "#F59E0B",
+                        "surface-bright": "#faf8ff",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d9d9e5",
+                        "primary-fixed-dim": "#b4c5ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "22px": "22px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "24px",
+                        "sm": "8px",
+                        "2xl": "32px",
+                        "sidebar-w": "240px",
+                        "header-h": "64px",
+                        "md": "12px",
+                        "lg": "16px",
+                        "xs": "4px",
+                        "bottom-nav-h": "68px"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bg-light dark:bg-bg-dark text-on-surface overflow-hidden">
+<!-- TopAppBar Shell -->
+<header class="flex justify-between items-center h-header-h px-lg w-full fixed top-0 z-40 lg:pl-[240px] bg-surface dark:bg-bg-dark shadow-sm dark:shadow-none">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-section-more" data-icon="cake">cake</span>
+<h1 class="font-headline-h2 text-headline-h2 text-primary dark:text-primary-fixed-dim">Quản lý Sinh nhật</h1>
+</div>
+<div class="flex items-center gap-lg">
+<button class="p-2 rounded-full hover:bg-primary-soft dark:hover:bg-inverse-surface transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-text-muted-dark" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-primary-soft dark:hover:bg-inverse-surface transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface-variant dark:text-text-muted-dark" data-icon="dark_mode">dark_mode</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-soft">
+<img alt="Parent Profile Avatar" data-alt="A professional profile avatar of a parent with a friendly expression, styled in high-fidelity 3D vector illustration. The color palette features soft blues and warm skin tones, aligning with a modern, high-tech parenting application aesthetic. The background is a clean, neutral gradient." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjW82crO5h1JXGk-PrNajwE5UDsMubGVPQIducRImQM0OFzGNXh9Gaz1m8UQsOh4CowbAoavHq8IE7nDKZEoT-iNo-E0KSxy_IFLsy09bn_HRJi4Q3RlqjBSQ91dglma2sk4nxHyN3fkHKvltf6Cap9UWlDi12CY4mLip-sn8ZUVDsb_VRMTWv9cfY9O0GCRhu0rC9rBOr_vMO_Wr5v7AmN2hOYZqlj8HrFtm2XBSlCewPUjrBX7MmP9N5_eDsxp5HrOIIKFTT_MNx"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar Shell -->
+<nav class="fixed left-0 top-0 h-full w-sidebar-w flex flex-col p-md z-50 bg-surface-container-low dark:bg-card-dark hidden lg:flex">
+<div class="mb-2xl px-md pt-md">
+<span class="font-display-hero text-headline-h2 font-black text-primary dark:text-primary-fixed-dim">Robot Bi</span>
+<div class="flex items-center gap-sm mt-xs">
+<div class="w-2 h-2 rounded-full bg-success animate-pulse"></div>
+<span class="font-body-small text-body-small text-on-surface-variant dark:text-text-muted-dark">Online &amp; Exploring</span>
+</div>
+</div>
+<div class="flex flex-col gap-sm flex-1">
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-body-base text-body-base">Home</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+<span class="font-body-base text-body-base">Monitor</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-body-base text-body-base">Learn</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-text-muted-dark hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="book">book</span>
+<span class="font-body-base text-body-base">Journal</span>
+</a>
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container font-bold rounded-xl active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-body-base text-body-base">More</span>
+</a>
+</div>
+<div class="pt-md border-t border-outline-variant flex flex-col gap-sm">
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-text-muted-dark hover:text-primary rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-base text-body-base">Settings</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-text-muted-dark hover:text-primary rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span class="font-body-base text-body-base">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-[88px] pb-lg px-xl lg:ml-[240px] h-screen bg-bg-light dark:bg-bg-dark">
+<div class="bento-container max-w-[1400px] mx-auto">
+<!-- Hero Card: Today's Celebrations (Span 8 columns, 5 rows) -->
+<section class="col-span-8 row-span-5 bg-card-light dark:bg-card-dark rounded-22px p-2xl shadow-sm relative overflow-hidden flex flex-col justify-center">
+<div class="absolute top-0 right-0 p-8">
+<span class="material-symbols-outlined text-[80px] text-playful-sunshine/20" data-icon="celebration">celebration</span>
+</div>
+<div class="flex items-center gap-2xl">
+<div class="relative w-48 h-48">
+<img alt="Robot Bi Birthday Illustration" class="w-full h-full transform hover:scale-110 transition-transform duration-500" data-alt="A charming flat-style illustration of a friendly white robot named Bi wearing a colorful cone-shaped party hat with polka dots. The robot is surrounded by vibrant, floating multi-colored confetti. The background is a soft, warm yellow gradient that matches the playful sunshine palette of the Robot Bi brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfNxTELxrag0_jgMuOi9H_rfYgmPDnG8t09jSQbCW3r8Yw7fxImVbcgSXb2xVkY98PfkluuUJFfeLLAttkTrhpE2iVqI9fQca47hugyweZsR6aVDoEAriwXFnpPKmH58npxblhUgRCViqWpEQe1nZMfwRjrXp2xpv_zpe7lxowRTKijOX3YHJ1gSCFRoxqAYkWhXu50hczr7WNGQIczZ75upfz-eyD6h0Dvwa6zrX92Et8mUAKjO_fdfEPgQx58NO1dQlERz5Eha5D"/>
+</div>
+<div class="flex-1">
+<span class="bg-section-more/10 text-section-more px-4 py-1.5 rounded-full font-label-caps text-label-caps mb-md inline-block">SỰ KIỆN ĐẶC BIỆT</span>
+<h2 class="font-display-hero text-headline-h1 text-text-primary-light dark:text-text-primary-dark mt-2">Hôm nay là sinh nhật Minh Anh!</h2>
+<p class="font-body-base text-body-base text-text-muted-light dark:text-text-muted-dark mt-md max-w-md">Robot Bi đã sẵn sàng để chúc mừng tuổi mới của bé với những điệu nhảy và ánh sáng lung linh nhất.</p>
+<div class="mt-2xl flex gap-md">
+<button class="px-xl py-3 bg-section-more text-white rounded-xl font-headline-h3 hover:brightness-110 active:scale-95 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+                                Bắt đầu chúc mừng
+                            </button>
+<button class="px-xl py-3 border-2 border-section-more/20 text-section-more rounded-xl font-headline-h3 hover:bg-section-more/5 active:scale-95 transition-all">
+                                Xem món quà gợi ý
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Gift Reminders Widget (Span 4 columns, 5 rows) -->
+<section class="col-span-4 row-span-5 bg-card-light dark:bg-card-dark rounded-22px p-xl shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-lg">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-playful-coral/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-playful-coral" data-icon="featured_seasonal_and_gifts">featured_seasonal_and_gifts</span>
+</div>
+<h3 class="font-headline-h2 text-headline-h2">Sắp tới (30 ngày)</h3>
+</div>
+</div>
+<div class="space-y-4 overflow-y-auto pr-2 flex-1">
+<div class="flex items-center justify-between p-lg bg-surface-container-low dark:bg-surface-dark rounded-xl border border-transparent hover:border-playful-sunshine transition-all">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img alt="Member Avatar" data-alt="A whimsical 3D avatar of a young girl with pigtails, rendered in a soft-tech aesthetic. The character is set against a vibrant mint green background, emphasizing a playful and friendly mood consistent with the family-oriented design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsBi6m7rKf74nyzSjdW3ow6tOve0sST107n-cDF1vmvfAdfoBucjhmdBWEweQRIMVEMasWyy4J4ylh04QdczCYTzfORe9Ovnw5Y0cm64_DaLxY0jiRmBAR-BGSQac-c2JrUjCRj4ZodgbDygS6k1sNwklAjYSp5Qt9pMc6KtO-jG0FSPmmm3ig9SIAFp1P_wQqGI5Mo4tYYa2qCOWVpgiC4o16P_-LkMqLax6jtZVlxMAzQEyaQVJ8viDDiaAwchrH4JooZjzx95nn"/>
+</div>
+<div>
+<h4 class="font-headline-h3 text-headline-h3">Mẹ Lan</h4>
+<p class="font-caption text-caption text-text-muted-light">Còn 12 ngày • 15/10</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-playful-sunshine" data-icon="notifications_active" data-weight="fill" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+</div>
+<div class="flex items-center justify-between p-lg bg-surface-container-low dark:bg-surface-dark rounded-xl border border-transparent hover:border-playful-sunshine transition-all opacity-80">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img alt="Member Avatar" data-alt="A cheerful 3D avatar of a young boy wearing a baseball cap, illustrated in a clean, modern flat-style. The background is a soft lavender, fitting within the brand's secondary playful palette, creating a sense of joy and family connection." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjkLZNYlMy4553JzC18LCxwZYHClpfjekyHvsL4WD3TPzeyFLAqPNKGkOdh-Rd1fRl66UDVOafzE563yfBFZKLijXvjmYXc5eL1DohZ_7tTo_ympf7bjeNDKTAoiGRBK8KhtwOXbJCLxNdfzxTT6je31ZLUHxfb5IYmJIGKFXAMugIbwXnpM1oITyPnxPq6LUTbhrSSU0SZj74TSa4yVZW9dzSehvhhtE78SnmijKAcPf8TuthTyNltf-6o8lJCFgTB2DDkujZ6fjv"/>
+</div>
+<div>
+<h4 class="font-headline-h3 text-headline-h3">Bé Tôm</h4>
+<p class="font-caption text-caption text-text-muted-light">Còn 24 ngày • 28/10</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-text-muted-light" data-icon="notifications">notifications</span>
+</div>
+</div>
+</section>
+<!-- Member List (Span 7 columns, 7 rows) -->
+<section class="col-span-7 row-span-7 bg-card-light dark:bg-card-dark rounded-22px p-xl shadow-sm flex flex-col overflow-hidden">
+<div class="flex items-center justify-between mb-xl">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-section-more" data-icon="group">group</span>
+<h3 class="font-headline-h2 text-headline-h2">Danh sách thành viên</h3>
+</div>
+<button class="text-section-more font-headline-h3 flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span> Thêm mới
+                    </button>
+</div>
+<div class="flex-1 overflow-y-auto space-y-2 pr-2">
+<!-- Member Item 1 -->
+<div class="group flex items-center justify-between p-md hover:bg-surface-container-low dark:hover:bg-inverse-surface/30 rounded-2xl transition-all cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="w-14 h-14 rounded-full overflow-hidden border-2 border-playful-sunshine">
+<img alt="Minh Anh Avatar" data-alt="A portrait-style 3D avatar of a happy young child with bright eyes and a big smile. The illustration uses warm lighting and a high-key background. The overall style is clean and professional, representing a family member in a modern smart-home application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAO3Ou9CEH3OI6N8fGMKpGbi0e3Gp_KvlrEAHK4ZRBWXkUdZMqgGM53YnIYQfDBN0-y01Kc1q-C32WkobxzsvODIHeLUho1k4bMHLaNBiQea8zKkEEXeiswHYjADN5WfBNUdtLUc9lGDdJpOJPCKGyR-vqQ826u6nML27IRvBP-CDhqj4RxUDFV8OxHlIsy6LoNlArSknYB9kPIS7414EJUSRhpP6_Ax05DAqS3PN2lU866cX-XEN6Ub9BuCFVSyYoxZOgF1q1oI-IJ"/>
+</div>
+<div>
+<h4 class="font-headline-h2 text-headline-h2 group-hover:text-section-more transition-colors">Minh Anh</h4>
+<p class="font-body-small text-body-small text-text-muted-light">02/10/2018 (Hôm nay sinh nhật)</p>
+</div>
+</div>
+<div class="flex items-center gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 rounded-full hover:bg-white dark:hover:bg-card-dark shadow-sm">
+<span class="material-symbols-outlined text-text-muted-light hover:text-section-more" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+<!-- Member Item 2 -->
+<div class="group flex items-center justify-between p-md hover:bg-surface-container-low dark:hover:bg-inverse-surface/30 rounded-2xl transition-all cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="w-14 h-14 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="Ba Long Avatar" data-alt="A high-quality vector avatar of a man with glasses and a friendly expression, styled for a modern digital interface. The palette is dominated by deep blues and grays, representing a dependable and tech-savvy parent in the Robot Bi ecosystem." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBh42R-cwaZHbWrtBEKpAYrWE6cwUlmrHszrIAZM7GcfactD2VpJsqPO1S0RAz0ccSvIJ8KCcIG5AMsokuf05Ui6lBoikvzLPw-6UyHBmskIG0utXtYTwI_ig3GMycDaPmOHpo7fuo5IIfsCtvlTsvCnGSJJxzQm-80Y27HAMNt_q2dgmgdFhIYhwgVSSIpP445LAyJhcy2XGB1y1OBsyvNnLG3v0x7Ih4wvhrCLTyZlj5IRnzSyccvCnPb4E1ScOunTauRM7Rjext"/>
+</div>
+<div>
+<h4 class="font-headline-h2 text-headline-h2 group-hover:text-section-more transition-colors">Ba Long</h4>
+<p class="font-body-small text-body-small text-text-muted-light">15/05/1988</p>
+</div>
+</div>
+<div class="flex items-center gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 rounded-full hover:bg-white dark:hover:bg-card-dark shadow-sm">
+<span class="material-symbols-outlined text-text-muted-light hover:text-section-more" data-icon="edit">edit</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Birthday Settings (Span 5 columns, 7 rows) -->
+<section class="col-span-5 row-span-7 bg-card-light dark:bg-card-dark rounded-22px p-xl shadow-sm flex flex-col">
+<div class="flex items-center gap-md mb-xl">
+<span class="material-symbols-outlined text-section-more" data-icon="settings">settings</span>
+<h3 class="font-headline-h2 text-headline-h2">Cài đặt chúc mừng</h3>
+</div>
+<div class="space-y-xl">
+<!-- Toggle 1 -->
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-headline-h3 text-headline-h3">Robot Birthday Animation</h4>
+<p class="font-caption text-caption text-text-muted-light">Robot nhảy và bật đèn khi bắt đầu</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-section-more"></div>
+</label>
+</div>
+<!-- Toggle 2 -->
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-headline-h3 text-headline-h3">Thông báo sáng sớm</h4>
+<p class="font-caption text-caption text-text-muted-light">Nhắc nhở cha mẹ vào lúc 7:00 sáng</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-section-more"></div>
+</label>
+</div>
+<!-- Time Picker -->
+<div class="p-lg bg-bg-light dark:bg-surface-dark rounded-2xl border border-border-light dark:border-border-dark">
+<div class="flex items-center gap-md mb-md">
+<span class="material-symbols-outlined text-section-more text-lg" data-icon="schedule">schedule</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">THỜI GIAN ROBOT CHÚC MỪNG</span>
+</div>
+<div class="flex items-end gap-md">
+<div class="flex-1">
+<label class="block font-caption text-caption text-text-muted-light mb-1">Giờ : Phút</label>
+<input class="w-full h-12 rounded-xl border-2 border-transparent focus:border-section-more focus:ring-0 bg-white dark:bg-card-dark font-headline-h2 px-4 text-center" type="time" value="08:30"/>
+</div>
+<button class="h-12 w-12 flex items-center justify-center bg-section-more text-white rounded-xl active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="check">check</span>
+</button>
+</div>
+<p class="mt-md font-body-small text-body-small text-text-muted-light italic">Robot sẽ tự động bắt đầu lễ hội sinh nhật vào khung giờ này.</p>
+</div>
+</div>
+<div class="mt-auto pt-xl">
+<button class="w-full py-4 border-2 border-dashed border-outline-variant hover:border-section-more hover:text-section-more text-text-muted-light rounded-22px font-headline-h3 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+                        Xem lịch sử tổ chức
+                    </button>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar Shell (Mobile only) -->
+<nav class="fixed bottom-0 left-0 w-full h-bottom-nav-h flex justify-around items-center px-xs pb-safe z-50 lg:hidden bg-surface dark:bg-card-dark shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-text-muted-dark">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-text-muted-dark">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+<span class="font-label-caps text-label-caps mt-1">Monitor</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-text-muted-dark">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-label-caps text-label-caps mt-1">Learn</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-text-muted-dark">
+<span class="material-symbols-outlined" data-icon="book">book</span>
+<span class="font-label-caps text-label-caps mt-1">Journal</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full p-2 scale-110">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-caps text-label-caps mt-1">More</span>
+</button>
+</nav>
+</body></html>

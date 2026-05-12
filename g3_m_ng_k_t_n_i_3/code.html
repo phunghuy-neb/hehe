@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "text-muted-light": "#64748B",
+                      "error-container": "#ffdad6",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "on-tertiary-fixed-variant": "#7d2d00",
+                      "section-learn": "#10B981",
+                      "inverse-primary": "#b4c5ff",
+                      "surface-variant": "#e1e2ed",
+                      "playful-mint": "#6BCB77",
+                      "background": "#faf8ff",
+                      "danger": "#EF4444",
+                      "surface-tint": "#0053db",
+                      "on-surface-variant": "#434655",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed-dim": "#ffb596",
+                      "on-secondary-container": "#00714d",
+                      "on-secondary-fixed-variant": "#005236",
+                      "on-error": "#ffffff",
+                      "primary-soft": "#DBEAFE",
+                      "text-primary-light": "#0F172A",
+                      "surface-dim": "#d9d9e5",
+                      "card-dark": "#1E293B",
+                      "on-tertiary": "#ffffff",
+                      "outline-variant": "#c3c6d7",
+                      "playful-coral": "#FF6B6B",
+                      "on-secondary": "#ffffff",
+                      "card-light": "#FFFFFF",
+                      "section-monitor": "#0EA5E9",
+                      "surface-container": "#ededf9",
+                      "primary-fixed": "#dbe1ff",
+                      "primary-dark": "#1D4ED8",
+                      "on-tertiary-container": "#ffede6",
+                      "section-journal": "#8B5CF6",
+                      "secondary-fixed": "#6ffbbe",
+                      "inverse-on-surface": "#f0f0fb",
+                      "on-primary-container": "#eeefff",
+                      "playful-lavender": "#C77DFF",
+                      "secondary-container": "#6cf8bb",
+                      "section-home": "#2563EB",
+                      "outline": "#737686",
+                      "border-dark": "#334155",
+                      "warning": "#F59E0B",
+                      "secondary-fixed-dim": "#4edea3",
+                      "on-tertiary-fixed": "#360f00",
+                      "on-error-container": "#93000a",
+                      "text-primary-dark": "#F1F5F9",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed": "#ffdbcd",
+                      "success": "#22C55E",
+                      "primary": "#004ac6",
+                      "tertiary": "#943700",
+                      "secondary": "#006c49",
+                      "text-muted-dark": "#94A3B8",
+                      "playful-sunshine": "#FFD93D",
+                      "surface": "#faf8ff",
+                      "surface-container-highest": "#e1e2ed",
+                      "border-light": "#E5EEFB",
+                      "on-primary-fixed": "#00174b",
+                      "surface-container-high": "#e7e7f3",
+                      "surface-container-low": "#f3f3fe",
+                      "on-surface": "#191b23",
+                      "error": "#ba1a1a",
+                      "tertiary-container": "#bc4800",
+                      "surface-bright": "#faf8ff",
+                      "bg-light": "#F3F7FF",
+                      "primary-container": "#2563eb",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "inverse-surface": "#2e3039",
+                      "bg-dark": "#0F172A",
+                      "on-secondary-fixed": "#002113",
+                      "on-background": "#191b23"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "2xl": "22px",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sidebar-w": "240px",
+                      "bottom-nav-h": "68px",
+                      "xl": "24px",
+                      "2xl": "32px",
+                      "sm": "8px",
+                      "md": "12px",
+                      "lg": "16px",
+                      "header-h": "64px",
+                      "sidebar-collapsed": "64px",
+                      "xs": "4px"
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Nunito', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: repeat(12, 1fr);
+            gap: 16px;
+            height: calc(100vh - 100px);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-bg-light text-on-surface selection:bg-primary-soft">
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-full w-sidebar-w flex flex-col p-md z-50 bg-surface-container-low dark:bg-card-dark hidden lg:flex">
+<div class="mb-2xl px-md pt-md">
+<h1 class="font-display-hero text-headline-h2 font-black text-primary dark:text-primary-fixed-dim">Robot Bi</h1>
+<p class="font-body-small text-text-muted-light">Online &amp; Exploring</p>
+</div>
+<nav class="flex-1 flex flex-col gap-sm">
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-text-muted-dark hover:bg-surface-container-high transition-all rounded-xl font-body-base" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span>Home</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-text-muted-dark hover:bg-surface-container-high transition-all rounded-xl font-body-base" href="#">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+<span>Monitor</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-text-muted-dark hover:bg-surface-container-high transition-all rounded-xl font-body-base" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span>Learn</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-text-muted-dark hover:bg-surface-container-high transition-all rounded-xl font-body-base" href="#">
+<span class="material-symbols-outlined" data-icon="book">book</span>
+<span>Journal</span>
+</a>
+<a class="flex items-center gap-md p-md bg-primary-container text-on-primary-container font-bold rounded-xl font-body-base" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span>More</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-sm border-t border-border-light pt-md">
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl font-body-base" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant hover:bg-surface-container-high transition-all rounded-xl font-body-base" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span>Support</span>
+</a>
+</div>
+</aside>
+<!-- Top App Bar -->
+<header class="flex justify-between items-center h-header-h px-lg w-full fixed top-0 z-40 lg:pl-[240px] bg-surface dark:bg-bg-dark shadow-sm">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-warning" data-icon="wifi">wifi</span>
+<h2 class="font-headline-h2 text-headline-h2 text-on-surface">Network &amp; Connectivity</h2>
+</div>
+<div class="flex items-center gap-lg">
+<button class="p-sm hover:bg-primary-soft rounded-full transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="dark_mode">dark_mode</span>
+</button>
+<button class="p-sm hover:bg-primary-soft rounded-full transition-colors flex items-center justify-center relative">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-danger rounded-full"></span>
+</button>
+<div class="w-10 h-10 rounded-full bg-primary-soft overflow-hidden border-2 border-white shadow-sm">
+<img alt="Parent Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWDeCGJIlZfk2q5XDtVLQCd6Ekhp7EzYTgS0EjZf57i5XcBv1HqLZUSEZf50E8L-yLNAcsaQelPMFnvSTfyl7237jeAcKGmg_VtKrOUdpQvvFvyGryPxa3n3A9c9x6_9gss6vfryg9I1GxNS2mG-5FqJn5J4lESZOuchVuzkszanchJrhP5Ea1PxYRIUpZjEWZgRNmkjcKMWUcCNxw53dBUEovM3BpEy39xfIYTDIJwom-Udy0M75bInnAW4UzpvrZm0Ra0K4A1Ep9"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-[80px] pb-xl lg:pl-[264px] pr-xl min-h-screen">
+<div class="bento-container">
+<!-- SECTION 1: Current Connection Status -->
+<section class="col-span-8 row-span-4 bg-card-light rounded-2xl shadow-[0_16px_40px_rgba(15,23,42,0.06)] p-xl flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-label-caps text-label-caps text-warning mb-xs block">CURRENTLY CONNECTED</span>
+<h3 class="font-headline-h1 text-headline-h1 text-on-surface">Family_Home_5G</h3>
+<p class="font-body-base text-text-muted-light mt-xs">Connected since 08:45 AM today</p>
+</div>
+<div class="bg-success/10 px-md py-sm rounded-full flex items-center gap-sm">
+<span class="w-2 h-2 bg-success rounded-full animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-success">STABLE CONNECTION</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-xl mt-xl">
+<div class="flex flex-col gap-sm">
+<div class="flex items-center gap-sm text-text-muted-light">
+<span class="material-symbols-outlined text-[20px]" data-icon="signal_cellular_alt">signal_cellular_alt</span>
+<span class="font-body-small">Signal Strength</span>
+</div>
+<div class="flex gap-1 items-end h-8">
+<div class="w-3 h-2 bg-success rounded-sm"></div>
+<div class="w-3 h-4 bg-success rounded-sm"></div>
+<div class="w-3 h-6 bg-success rounded-sm"></div>
+<div class="w-3 h-8 bg-success rounded-sm"></div>
+<div class="w-3 h-10 bg-success rounded-sm"></div>
+</div>
+<span class="font-headline-h3 text-headline-h3 text-on-surface">-42 dBm</span>
+</div>
+<div class="flex flex-col gap-sm">
+<div class="flex items-center gap-sm text-text-muted-light">
+<span class="material-symbols-outlined text-[20px]" data-icon="speed">speed</span>
+<span class="font-body-small">Latency</span>
+</div>
+<div class="flex items-baseline gap-xs">
+<span class="font-display-hero text-[32px] text-on-surface">24</span>
+<span class="font-body-base text-text-muted-light">ms</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-warning w-[85%] h-full rounded-full"></div>
+</div>
+</div>
+<div class="flex flex-col gap-sm">
+<div class="flex items-center gap-sm text-text-muted-light">
+<span class="material-symbols-outlined text-[20px]" data-icon="router">router</span>
+<span class="font-body-small">Bandwidth</span>
+</div>
+<div class="flex items-baseline gap-xs">
+<span class="font-display-hero text-[32px] text-on-surface">867</span>
+<span class="font-body-base text-text-muted-light">Mbps</span>
+</div>
+<span class="font-body-small text-playful-mint font-bold">Excellent 5GHz Peak</span>
+</div>
+</div>
+</section>
+<!-- SECTION 4: Quick Actions -->
+<section class="col-span-4 row-span-4 flex flex-col gap-md">
+<button class="flex-1 bg-primary text-on-primary rounded-2xl p-xl flex flex-col items-center justify-center gap-md hover:scale-[1.02] active:scale-95 transition-all shadow-lg group">
+<div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center group-hover:rotate-90 transition-transform">
+<span class="material-symbols-outlined text-[32px]" data-icon="add">add</span>
+</div>
+<div class="text-center">
+<p class="font-headline-h2 text-headline-h2">+ Add New WiFi</p>
+<p class="font-body-small opacity-80">Pair Robot Bi with a new network</p>
+</div>
+</button>
+<button class="flex-1 bg-warning text-on-tertiary-fixed rounded-2xl p-xl flex flex-col items-center justify-center gap-md hover:scale-[1.02] active:scale-95 transition-all shadow-lg group">
+<div class="w-16 h-16 bg-black/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[32px]" data-icon="network_check">network_check</span>
+</div>
+<div class="text-center">
+<p class="font-headline-h2 text-headline-h2">Test Connection Speed</p>
+<p class="font-body-small opacity-80">Check stability and performance</p>
+</div>
+</button>
+</section>
+<!-- SECTION 2: Network Identity -->
+<section class="col-span-4 row-span-8 bg-card-light rounded-2xl shadow-[0_16px_40px_rgba(15,23,42,0.06)] p-xl overflow-hidden flex flex-col">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-warning" data-icon="fingerprint">fingerprint</span>
+<h3 class="font-headline-h2 text-headline-h2 text-on-surface">Robot Identity</h3>
+</div>
+<div class="flex-1 flex flex-col gap-lg">
+<div class="bg-surface-container-low p-lg rounded-xl border border-border-light">
+<p class="font-label-caps text-label-caps text-text-muted-light mb-sm">IP ADDRESS</p>
+<div class="flex justify-between items-center">
+<span class="font-headline-h3 text-headline-h3 text-primary">192.168.1.105</span>
+<span class="material-symbols-outlined text-text-muted-light cursor-pointer hover:text-primary transition-colors" data-icon="content_copy">content_copy</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-lg rounded-xl border border-border-light">
+<p class="font-label-caps text-label-caps text-text-muted-light mb-sm">MAC ADDRESS</p>
+<div class="flex justify-between items-center">
+<span class="font-headline-h3 text-headline-h3 text-primary">00:1A:2B:3C:4D:5E</span>
+<span class="material-symbols-outlined text-text-muted-light cursor-pointer hover:text-primary transition-colors" data-icon="content_copy">content_copy</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-lg rounded-xl border border-border-light">
+<p class="font-label-caps text-label-caps text-text-muted-light mb-sm">DNS SETTINGS</p>
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-center">
+<span class="font-body-base text-on-surface">Primary: 8.8.8.8</span>
+<span class="font-label-caps text-[10px] text-playful-mint">GOOGLE</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-base text-on-surface">Secondary: 1.1.1.1</span>
+<span class="font-label-caps text-[10px] text-playful-lavender">CLOUDFLARE</span>
+</div>
+</div>
+</div>
+<div class="mt-auto">
+<img alt="Hardware internals" class="w-full h-32 object-cover rounded-xl grayscale opacity-20 hover:grayscale-0 hover:opacity-100 transition-all duration-500" data-alt="A macro photography shot of complex golden circuit board pathways and microchips inside a high-tech robotic device. The lighting is focused and cinematic with a modern, clean light-mode aesthetic. The composition highlights the precision engineering and intelligence of the Robot Bi system, utilizing a warm amber and soft blue color palette to maintain brand cohesion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQhH2weE-7ZnWi3myyraq6907O8N8LCWEI28_paloHSVLnudCQoGTFV41Rr-O6P4CLaQXfqetTmkEiTkaHgVTZ_bj-kA88lzggC-02zLvQjf5cFm1nM5xYLFvbytGhYxz3zQRgA9oqsbGpTqDkXrnJOJ8-bYWo9S8TXooH5_1RcFMOtiaBI1MUuVxFp-iY2I4hU3X-Mp9xXZkfLmGacHlgh4Zkpk3amjmkW0UWJxmtRqjExaUn8EQCAtvhgUNOxvsp3PqhBW1Ih_rz"/>
+</div>
+</div>
+</section>
+<!-- SECTION 3: Saved Networks List -->
+<section class="col-span-8 row-span-5 bg-card-light rounded-2xl shadow-[0_16px_40px_rgba(15,23,42,0.06)] p-xl overflow-hidden flex flex-col">
+<div class="flex justify-between items-center mb-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-warning" data-icon="history">history</span>
+<h3 class="font-headline-h2 text-headline-h2 text-on-surface">Saved Networks</h3>
+</div>
+<span class="font-body-small text-text-muted-light">4 Networks stored</span>
+</div>
+<div class="flex-1 overflow-y-auto no-scrollbar pr-xs">
+<div class="flex flex-col gap-md">
+<!-- Network Item 1 -->
+<div class="flex items-center justify-between p-lg bg-surface-container-lowest border border-border-light rounded-xl hover:border-warning transition-colors group">
+<div class="flex items-center gap-lg">
+<div class="w-12 h-12 bg-primary-soft rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="wifi_2_bar">wifi_2_bar</span>
+</div>
+<div>
+<p class="font-headline-h3 text-headline-h3 text-on-surface">Grandparents_House</p>
+<p class="font-body-small text-text-muted-light">Last connected: 2 days ago</p>
+</div>
+</div>
+<button class="text-danger font-label-caps text-label-caps border border-danger/20 px-md py-sm rounded-lg hover:bg-error-container transition-colors">FORGET</button>
+</div>
+<!-- Network Item 2 -->
+<div class="flex items-center justify-between p-lg bg-surface-container-lowest border border-border-light rounded-xl hover:border-warning transition-colors group">
+<div class="flex items-center gap-lg">
+<div class="w-12 h-12 bg-primary-soft rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="wifi_lock">wifi_lock</span>
+</div>
+<div>
+<p class="font-headline-h3 text-headline-h3 text-on-surface">Work_HQ_Main</p>
+<p class="font-body-small text-text-muted-light">Last connected: Oct 24, 2023</p>
+</div>
+</div>
+<button class="text-danger font-label-caps text-label-caps border border-danger/20 px-md py-sm rounded-lg hover:bg-error-container transition-colors">FORGET</button>
+</div>
+<!-- Network Item 3 -->
+<div class="flex items-center justify-between p-lg bg-surface-container-lowest border border-border-light rounded-xl hover:border-warning transition-colors group">
+<div class="flex items-center gap-lg">
+<div class="w-12 h-12 bg-primary-soft rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="wifi_tethering">wifi_tethering</span>
+</div>
+<div>
+<p class="font-headline-h3 text-headline-h3 text-on-surface">iPhone_Hotspot</p>
+<p class="font-body-small text-text-muted-light">Last connected: Oct 12, 2023</p>
+</div>
+</div>
+<button class="text-danger font-label-caps text-label-caps border border-danger/20 px-md py-sm rounded-lg hover:bg-error-container transition-colors">FORGET</button>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: Diagnostic Tools (Expandable-like) -->
+<section class="col-span-8 row-span-3 bg-surface-container-high rounded-2xl p-xl flex items-center justify-between group cursor-pointer hover:bg-warning/10 transition-colors border-2 border-transparent hover:border-warning/30">
+<div class="flex items-center gap-xl">
+<div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center text-warning">
+<span class="material-symbols-outlined text-[32px]" data-icon="settings_ethernet">settings_ethernet</span>
+</div>
+<div>
+<h3 class="font-headline-h2 text-headline-h2 text-on-surface">Advanced Diagnostic Tools</h3>
+<p class="font-body-base text-text-muted-light">Subnet: 255.255.255.0 • Gateway: 192.168.1.1 • DHCP Active</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<span class="font-label-caps text-label-caps text-warning">Xem chi tiết</span>
+<span class="material-symbols-outlined text-warning transition-transform group-hover:translate-x-1" data-icon="chevron_right">chevron_right</span>
+</div>
+</section>
+</div>
+</main>
+<!-- FAB (Suppressed on Details according to rules, but kept for context if this was a dashboard) -->
+<!-- Hidden per rule: "You MUST suppress the FAB on Settings, Profile, Details..." -->
+<!-- Mobile Navigation (Hidden on Desktop) -->
+<nav class="fixed bottom-0 left-0 w-full h-bottom-nav-h flex justify-around items-center px-xs pb-safe z-50 lg:hidden bg-surface shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-caps text-label-caps mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="videocam">videocam</span>
+<span class="font-label-caps text-label-caps mt-1">Monitor</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-label-caps text-label-caps mt-1">Learn</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="book">book</span>
+<span class="font-label-caps text-label-caps mt-1">Journal</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full p-2 scale-110">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-caps text-label-caps mt-1">More</span>
+</div>
+</nav>
+</body></html>
